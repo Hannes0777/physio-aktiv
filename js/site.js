@@ -9,10 +9,6 @@ document.querySelectorAll('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previou
 const b=$('#burger'),m=$('#menu');
 if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)})}
 
-/* Laufband */
-const tk=$('#ticker');
-if(tk){const tw=["Physiotherapie","Manuelle Therapie","DAVID Rückentraining","Medizinische Fitness","Rehasport","Lymphdrainage","Hausbesuche","Zirkeltraining","Sportphysiotherapie","T-RENA"];const one=tw.map(t=>`<span>${t}</span><i>●</i>`).join('');tk.innerHTML=one+one}
-
 /* Google-Bewertung im Hero: zeigt sich nur, wenn echte Werte vorliegen.
    Fester Wert (Stand asOf) aus dem Google-Profil. Ist endpoint gesetzt, holt die Seite aktuelle Werte
    von einem Worker (Places API) und nutzt bei Fehlern weiter den festen Wert. */
@@ -22,7 +18,12 @@ const showRating=(rating,count)=>{if(!rt||!rating||!count)return;const r=Math.ma
 rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${n}</b> von 5 · ${count} Bewertungen bei Google</span>`;
 rt.setAttribute('aria-label',`Google-Bewertung ${n} von 5 Sternen bei ${count} Bewertungen`);rt.hidden=false};
 showRating(REVIEWS.rating,REVIEWS.count);
-if(rt&&REVIEWS.endpoint){fetch(REVIEWS.endpoint).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.rating&&d.count)showRating(d.rating,d.count)}).catch(()=>{})}
+const vs=$('#voices'),vl=$('#vlist'),strip=$('.reviews');
+const showVoices=list=>{if(!vs||!vl||!Array.isArray(list))return;const items=list.filter(v=>v&&v.text).slice(0,3);if(!items.length)return;
+vl.innerHTML=items.map(v=>{const r=Math.max(0,Math.min(5,Number(v.rating)||0));
+return `<div class="vitem"><blockquote>${esc(v.text)}</blockquote><div class="vmeta"><b>${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.author||'Google-Nutzer')}</a>`:esc(v.author||'Google-Nutzer')}</b>${r?`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span> <span class="sr">${r} von 5 Sternen</span><br>`:''}${esc(v.when||'')} bei Google</div></div>`}).join('');
+vs.hidden=false;if(strip)strip.hidden=true};
+if(rt&&REVIEWS.endpoint){fetch(REVIEWS.endpoint).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.rating&&d.count)showRating(d.rating,d.count);if(d)showVoices(d.reviews)}).catch(()=>{})}
 
 /* Öffnungszeiten */
 const H=[["Montag",[7,20]],["Dienstag",[8,21]],["Mittwoch",[7,20]],["Donnerstag",[8,21]],["Freitag",[7,18],"nur Fitness"],["Samstag",[9,13]],["Sonntag",[9,13]]];

@@ -53,7 +53,7 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:light-d
 @media(max-width:560px){.reach{display:none}.top .r1{justify-content:space-between}}
 
 /* Startseiten-Hero */
-.hero{position:relative;color:#fff;min-height:min(calc(100svh - 148px),800px);display:grid;align-items:center;overflow:hidden;background:var(--deeper)}
+.hero{position:relative;color:#fff;min-height:min(calc(100svh - 84px),800px);display:grid;align-items:center;overflow:hidden;background:var(--deeper)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 8%}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#11205af2 0%,#1e3580e0 40%,#1e358000 72%);z-index:1}
 
@@ -79,10 +79,6 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:light-d
 @media(max-width:700px){.phead::before{background:linear-gradient(180deg,#11205acc,#11205af5)}}
 
 /* Laufband */
-.ticker{background:var(--acc);color:var(--acc-ink);overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:clamp(17px,2vw,22px);margin:0;position:relative;z-index:4}
-.ticker .run{display:inline-flex;gap:34px;padding-left:34px}
-.ticker i{font-style:normal;opacity:.55}
-@media(prefers-reduced-motion:no-preference){.ticker .run{animation:tick 38s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
 
 /* Kacheln */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
@@ -383,5 +379,20 @@ nav.menu a{font-size:17px;padding:10px 9px}
 .rating{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0 0;font-size:15px;color:#fff;text-decoration:none}
 .rating[hidden]{display:none}
 .rating:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
-.rating .stars{--r:100%;font-size:20px;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,#f5b400 var(--r),#ffffff44 var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars{--r:100%;font-size:20px;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,#f5b400 var(--r),var(--e,#ffffff44) var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
 .rating b{font-weight:800}
+
+/* Google-Bewertungen auf der Startseite: schlichte Zitate, keine Karten */
+.voices[hidden],.reviews[hidden]{display:none}
+.vlist{margin-top:28px;border-top:2px solid var(--ink)}
+.vitem{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:clamp(24px,5vw,72px);padding:28px 0;border-bottom:1px solid var(--line)}
+.vitem blockquote{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.65;white-space:pre-line;max-width:62ch;quotes:"„" "“"}
+.vitem blockquote::before{content:open-quote}.vitem blockquote::after{content:close-quote}
+.vmeta{font-size:15px;color:var(--mute);line-height:1.6}
+.vmeta b{display:block;color:var(--ink);font-size:16.5px}
+.vmeta a{text-decoration:none}.vmeta a:hover{text-decoration:underline}
+.vmeta .stars{font-size:18px;letter-spacing:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vnote{margin-top:18px;font-size:14.5px;color:var(--mute)}
+@media(max-width:760px){.vitem{grid-template-columns:1fr;gap:10px}}
+.vmeta .stars{--e:#9aa3b8}
