@@ -15,13 +15,11 @@ collections:
     label: "Aktion auf der Startseite"
     files:
       - name: aktion
-        label: "Hauptaktion"
+        label: "Aktion im Startbild"
         file: content/aktion.json
-        description: "Die große Aktions-Karte direkt unter dem Startbild der Startseite. Zum Ausblenden den Schalter ausschalten."
+        description: "Der kleine Hinweis unten links im Startbild der Startseite. Zum Ausblenden den Schalter ausschalten."
         fields:
           - { name: aktiv, label: "Aktion anzeigen", widget: boolean, default: true }
           - { name: label, label: "Etikett (kurz, z. B. Herbstaktion)", widget: string }
-          - { name: titel, label: "Überschrift", widget: string }
-          - { name: text, label: "Text", widget: text }
+          - { name: titel, label: "Text (ein kurzer Satz)", widget: string }
           - { name: link, label: "Verlinkte Seite (z. B. fitness.html)", widget: string, default: "fitness.html" }
-          - { name: linktext, label: "Text des Links", widget: string, default: "Mehr erfahren →" }

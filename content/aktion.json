@@ -1,8 +1,6 @@
 {
   "aktiv": true,
   "label": "Herbstaktion",
-  "titel": "Startpaket geschenkt",
-  "text": "Für alle Fitness-Neukunden, die jetzt bei Fitness-Aktiv starten.",
-  "link": "fitness.html",
-  "linktext": "Mehr erfahren →"
+  "titel": "Startpaket geschenkt für Fitness-Neukunden",
+  "link": "fitness.html"
 }
