@@ -2,7 +2,7 @@ name: Seite veroeffentlichen
 on:
   push:
     branches: [master, main]
-    paths: ["*.html", "css/**", "js/**", "img/**", ".github/workflows/**"]
+    paths: ["*.html", "*.xml", "*.txt", "css/**", "js/**", "img/**", ".github/workflows/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - name: Veroeffentlichungsordner zusammenstellen (ohne _build.py)
         run: |
           mkdir site
-          cp -r *.html css js img site/
+          cp -r *.html sitemap.xml robots.txt css js img site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
