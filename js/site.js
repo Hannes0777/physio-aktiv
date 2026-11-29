@@ -13,6 +13,15 @@ if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.se
 const tk=$('#ticker');
 if(tk){const tw=["Physiotherapie","Manuelle Therapie","DAVID Rückentraining","Medizinische Fitness","Rehasport","Lymphdrainage","Hausbesuche","Zirkeltraining","Sportphysiotherapie","T-RENA"];const one=tw.map(t=>`<span>${t}</span><i>●</i>`).join('');tk.innerHTML=one+one}
 
+/* Google-Bewertung im Hero: zeigt sich nur, wenn echte Werte eingetragen sind.
+   Eintragen: rating (z. B. 4.8) und count (z. B. 120) aus dem Google-Profil, dazu das Datum.
+   Später ersetzbar durch einen Worker (Places API), der dieselben Felder liefert. */
+const REVIEWS={rating:null,count:null,asOf:null};
+const rt=$('#rating');
+if(rt&&REVIEWS.rating&&REVIEWS.count){const r=Math.max(0,Math.min(5,REVIEWS.rating));
+rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${String(r).replace('.',',')}</b> von 5 · ${REVIEWS.count} Bewertungen bei Google</span>`;
+rt.setAttribute('aria-label',`Google-Bewertung ${String(r).replace('.',',')} von 5 Sternen bei ${REVIEWS.count} Bewertungen`);rt.hidden=false}
+
 /* Öffnungszeiten */
 const H=[["Montag",[7,20]],["Dienstag",[8,21]],["Mittwoch",[7,20]],["Donnerstag",[8,21]],["Freitag",[7,18],"nur Fitness"],["Samstag",[9,13]],["Sonntag",[9,13]]];
 const pad=n=>String(n).padStart(2,'0');

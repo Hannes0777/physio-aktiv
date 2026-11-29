@@ -378,3 +378,10 @@ nav.menu a{font-size:17px;padding:10px 9px}
 .reach .tel small{font-size:11px}
 .top .btn{min-height:40px;padding:0 16px;font-size:14px}
 }
+
+/* Google-Bewertung im Hero */
+.rating{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0 0;font-size:15px;color:#fff;text-decoration:none}
+.rating[hidden]{display:none}
+.rating:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.rating .stars{--r:100%;font-size:20px;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,#f5b400 var(--r),#ffffff44 var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rating b{font-weight:800}
