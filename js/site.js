@@ -28,6 +28,14 @@ vt.innerHTML=items.map(v=>voiceCard(v,false)).join('')+items.map(v=>voiceCard(v,
 vt.style.setProperty('--dur',Math.max(40,items.length*16)+'s');vs.hidden=false;if(strip)strip.hidden=true};
 if(rt&&REVIEWS.endpoint){fetch(REVIEWS.endpoint).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.rating&&d.count)showRating(d.rating,d.count);if(d)showVoices(d.reviews)}).catch(()=>{})}
 
+/* Einblenden beim Scrollen: einmalig, nur ohne "Bewegung reduzieren" */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const sel='.band .kick,.band h2,.band .lead,.tiles .tile,.photo,.collage,.facts,.band .acts,.cards .card,.reel,table,.cta,.promos .wrap>div,.vsum';
+const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero,.phead,header,footer,.marq'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);requestAnimationFrame(()=>{el.classList.add('in')});
+el.addEventListener('transitionend',ev=>{if(ev.propertyName==='transform'){el.classList.remove('rv','in');el.style.removeProperty('--d')}})}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches(sel));el.style.setProperty('--d',Math.min(sib.indexOf(el),5)*90+'ms');el.classList.add('rv');io.observe(el)})}
+
 /* Öffnungszeiten */
 const H=[["Montag",[7,20]],["Dienstag",[8,21]],["Mittwoch",[7,20]],["Donnerstag",[8,21]],["Freitag",[7,18],"nur Fitness"],["Samstag",[9,13]],["Sonntag",[9,13]]];
 const pad=n=>String(n).padStart(2,'0');
