@@ -16,7 +16,7 @@ if(tk){const tw=["Physiotherapie","Manuelle Therapie","DAVID Rückentraining","M
 /* Google-Bewertung im Hero: zeigt sich nur, wenn echte Werte vorliegen.
    Fester Wert (Stand asOf) aus dem Google-Profil. Ist endpoint gesetzt, holt die Seite aktuelle Werte
    von einem Worker (Places API) und nutzt bei Fehlern weiter den festen Wert. */
-const REVIEWS={rating:4.4,count:74,asOf:'2026-11-29',endpoint:null};
+const REVIEWS={rating:4.4,count:74,asOf:'2026-11-29',endpoint:'https://reviews-physio-aktiv.ehmann-hannes07.workers.dev'};
 const rt=$('#rating');
 const showRating=(rating,count)=>{if(!rt||!rating||!count)return;const r=Math.max(0,Math.min(5,Number(rating))),n=String(r).replace('.',',');
 rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${n}</b> von 5 · ${count} Bewertungen bei Google</span>`;
