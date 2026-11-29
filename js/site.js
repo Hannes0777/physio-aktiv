@@ -30,7 +30,7 @@ if(rt&&REVIEWS.endpoint){fetch(REVIEWS.endpoint).then(r=>r.ok?r.json():Promise.r
 
 /* Einblenden beim Scrollen: einmalig, nur ohne "Bewegung reduzieren" */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-const sel='.band .kick,.band h2,.band .lead,.tiles .tile,.photo,.collage,.facts,.band .acts,.cards .card,.reel,table,.cta,.promos .wrap>div,.vsum';
+const sel='.band .kick,.band h2,.band .lead,.tiles .tile,.photo,.collage,.facts,.band .acts,.cards .card,.reel,.person,.crew h2,table,.cta,.promos .wrap>div,.vsum';
 const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero,.phead,header,footer,.marq'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);requestAnimationFrame(()=>{el.classList.add('in')});
 el.addEventListener('transitionend',ev=>{if(ev.propertyName==='transform'){el.classList.remove('rv','in');el.style.removeProperty('--d')}})}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});

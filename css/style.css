@@ -53,7 +53,7 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:light-d
 @media(max-width:560px){.reach{display:none}.top .r1{justify-content:space-between}}
 
 /* Startseiten-Hero */
-.hero{position:relative;color:#fff;min-height:min(calc(100svh - 84px),800px);display:grid;align-items:center;overflow:hidden;background:var(--deeper)}
+.hero{position:relative;color:#fff;min-height:min(calc(100svh - 124px),800px);display:grid;align-items:center;overflow:hidden;background:var(--deeper)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 8%}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#11205af2 0%,#1e3580e0 40%,#1e358000 72%);z-index:1}
 
@@ -294,7 +294,7 @@ nav.menu a[aria-current=page]{color:var(--acc);box-shadow:none}
 
 /* Seitenkopf der Unterseiten: Header + Bild füllen genau einen Bildschirm (Desktop) */
 @media(min-width:1361px){
-.phead{display:flex;align-items:center;min-height:min(calc(100svh - 82px),820px)}
+.phead{display:flex;align-items:center;min-height:min(calc(100svh - 122px),820px)}
 .phead .wrap{width:100%}
 }
 
@@ -451,3 +451,33 @@ nav.menu a{font-size:17px;padding:10px 9px}
 .promos .more{display:inline-block;transition:transform .25s,color .2s}
 .promos .more:hover{transform:translateX(5px)}
 }
+
+/* Team: Foto mit Name und Beruf direkt im Bild, gegliedert nach Leitung / Therapie / Training / Rezeption */
+.crewnote{padding:14px 18px;border:2px dashed var(--mute);border-radius:10px;color:var(--mute);max-width:none;margin:0 0 8px}
+.crewnote b{color:var(--ink)}
+.crew{margin-top:52px}
+.crew h2{display:flex;align-items:baseline;gap:14px;margin:0}
+.crew h2 small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
+.crewgrid.lead{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.person{position:relative;margin:0;aspect-ratio:3/4;border-radius:10px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;background:var(--sky);color:#fff}
+.person img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;z-index:-2}
+.person::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 42%,#0b1233ee 100%)}
+.person figcaption{width:100%;padding:16px 16px 18px}
+.person b{display:block;font-size:18px;line-height:1.2}
+.person figcaption span{display:block;margin-top:5px;font-size:13.5px;line-height:1.42;color:#dfe6f7}
+.person.none{border:2px dashed var(--mute);color:var(--ink)}
+.person.none::before{display:none}
+.person.none .ini{position:absolute;inset:0 0 38% 0;display:grid;place-items:center;font-size:clamp(44px,5vw,64px);font-weight:800;color:var(--mute);opacity:.7}
+.person.none em{position:absolute;left:12px;top:12px;font-style:normal;font-size:12.5px;font-weight:800;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.person.none figcaption span{color:var(--mute)}
+@media(max-width:600px){.crewgrid,.crewgrid.lead{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person figcaption{padding:12px}.person b{font-size:16px}.person figcaption span{font-size:12.5px}}
+
+/* Aktions-Leiste ganz oben */
+.promo-bar{background:var(--acc);color:var(--acc-ink);text-align:center;font-size:15px;line-height:1.35}
+.promo-bar a{display:block;padding:10px max(4vw,12px);color:inherit;text-decoration:none;font-weight:600}
+.promo-bar a:hover{text-decoration:underline;text-underline-offset:4px}
+.promo-bar b{font-weight:800}
+.menu-open .promo-bar{display:none}
+.promos .wrap{border-top:4px solid var(--acc)}
+@media(max-width:600px){.person::before{background:linear-gradient(180deg,transparent 18%,#0b1233f2 78%)}.person figcaption span{font-size:12px;line-height:1.38}.person figcaption{padding:10px}.person img{object-position:50% 0}}
