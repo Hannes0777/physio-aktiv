@@ -308,3 +308,11 @@ h2{font-size:28px}
 .photo{margin-right:12px;box-shadow:12px 12px 0 var(--acc)}
 .photo img{aspect-ratio:16/10}
 }
+
+/* Mobiles Menü: füllt den ganzen Bildschirm unter der Kopfzeile, dunkel */
+@media(max-width:1180px){
+nav.menu{background:var(--deeper);border:0;box-shadow:none;position:fixed;left:0;right:0;top:var(--r1);bottom:0;max-height:none;padding:8px max(6vw,22px) 40px;overflow:auto;justify-content:flex-start;z-index:29}
+nav.menu a{color:#fff;font-size:24px;font-weight:800;padding:18px 4px;border-bottom:1px solid #ffffff22;box-shadow:none}
+nav.menu a:hover{background:none;color:var(--acc)}
+nav.menu a[aria-current=page]{color:var(--acc);box-shadow:none}
+}
