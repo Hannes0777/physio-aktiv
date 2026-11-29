@@ -7,7 +7,7 @@ document.querySelectorAll('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previou
 
 /* Menü */
 const b=$('#burger'),m=$('#menu');
-if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';document.documentElement.style.overflow=o?'hidden':''})}
+if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)})}
 
 /* Laufband */
 const tk=$('#ticker');

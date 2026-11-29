@@ -104,14 +104,6 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:light-d
 .tiles.trio .tile:first-child{grid-row:span 2;min-height:560px}
 .tiles.trio .tile:first-child h3{font-size:34px}
 @media(max-width:900px){.tiles.trio{grid-template-columns:1fr;grid-template-rows:none}.tiles.trio .tile:first-child{grid-row:auto;min-height:380px}}
-.rows{margin-top:26px;border-top:2px solid var(--ink)}
-.rows a{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.rows img{width:132px;height:92px;object-fit:cover;border-radius:6px}
-.rows h3{margin:0 0 2px;font-size:22px}
-.rows p{margin:0;color:var(--mute)}
-.rows .tag{font-weight:800;color:var(--acc-ink);background:var(--acc);padding:4px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
-.rows a:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px;text-decoration-thickness:3px}
-@media(max-width:640px){.rows a{grid-template-columns:96px minmax(0,1fr);gap:14px}.rows img{width:96px;height:80px}.rows .tag{grid-column:2;justify-self:start}}
 .facts{font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:600;margin:6px 0 24px;max-width:30em}
 .facts b{color:var(--acc);font-weight:800}
 
@@ -202,12 +194,6 @@ td.n{text-align:right;white-space:nowrap;font-weight:800;color:var(--link)}
 .groups{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 
 /* Videos */
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-@media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.vid{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/11;background:var(--deep)}
-.vid img{width:100%;height:100%;object-fit:cover;opacity:.75}
-.vid svg{position:absolute;left:50%;top:44%;width:50px;height:50px;transform:translate(-50%,-50%)}
-.vid span{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:14px;font-weight:800;text-shadow:0 1px 6px #000}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:8px 0 12px}
 .price b{white-space:nowrap;font-size:44px;font-weight:800;color:var(--acc);line-height:1}
 
@@ -337,7 +323,6 @@ h3{line-height:1.25}
 .acts{margin-top:34px;gap:14px}
 .split{gap:clamp(44px,6vw,100px)}
 .tiles{gap:26px;margin-top:42px}
-.rows a{padding:22px 0}
 .hero .txt{max-width:700px}
 .hero p{line-height:1.7}
 .cards .card{padding:28px 0}
@@ -355,3 +340,32 @@ nav.menu a:hover{background:var(--sky);color:var(--ink)}
 nav.menu a[aria-current=page]{color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);border-radius:8px 8px 0 0}
 }
 @media(min-width:1241px) and (max-width:1559px){.reach .tel{display:none}}
+
+/* Bewertungsleiste (Startseite) */
+.reviews{padding:30px max(5vw,16px);border-block:1px solid var(--line)}
+.reviews .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.reviews p{margin:0;font-size:clamp(18px,2vw,22px)}
+.reviews .btn{border-color:var(--link)}
+
+/* Platzhalter für Übungsvideos: ehrlich als Lücke markiert, kein Fake-Player */
+.vidslot{aspect-ratio:16/9;max-width:880px;margin-top:26px;display:grid;place-items:center;text-align:center;padding:24px;background:var(--sky);border:2px dashed var(--mute);border-radius:12px}
+.vidslot b{display:block;font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin-bottom:10px}
+.vidslot p{margin:0 auto;max-width:46ch;color:var(--mute)}
+@media(max-width:600px){.vidslot{aspect-ratio:auto;min-height:200px}}
+
+/* "Hilft bei" in den Behandlungen */
+details .body p.helps{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
+.helps b{color:var(--link)}
+.helps strong{font-weight:800}
+
+/* Kontakt: Google-Link ohne Sterne */
+.rev b{margin-left:auto;font-size:20px}
+
+/* Anruf-Knopf nur auf dem Handy */
+.callfab{display:none}
+@media(max-width:699px){
+.callfab{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acc-ink);box-shadow:0 8px 22px -4px #000b,0 0 0 2px #ffffff40;z-index:40}
+.callfab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{padding-bottom:100px}
+.menu-open .callfab{display:none}
+}
