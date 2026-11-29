@@ -284,3 +284,27 @@ footer .base a{display:inline}
 @media(max-width:760px){.cards .card{grid-template-columns:1fr}.cards .card p,.cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}}
 .checks li::before{top:.62em;width:14px;height:8px;border-radius:0;background:var(--acc)}
 .phead+.band,.phead+section.band{padding-top:clamp(36px,4vw,56px)}
+
+/* Abschnitte stärker unterscheidbar (Dunkelmodus) */
+.band.sky{background:light-dark(#eef2fb,#1a2f66)}
+
+/* Mobil: kürzer, dichter, abwechslungsreicher */
+@media(max-width:900px){.hero .more{display:none}}
+@media(max-width:700px){
+.band{padding-block:38px}
+.lead{font-size:16.5px}
+h2{font-size:28px}
+.hm{display:none}
+.hero>img{height:300px}
+.hero::before{background:linear-gradient(180deg,#11205a00 0,#11205a00 110px,#11205af2 290px,#11205a 100%)}
+.hero .wrap{padding-top:270px;padding-bottom:34px}
+.tiles.trio{gap:10px}
+.tiles.trio .tile,.tiles.trio .tile:first-child{min-height:150px}
+.tiles.trio .tile p{display:none}
+.tiles.trio .tile:first-child{min-height:210px}
+.tiles.trio .tile:first-child h3{font-size:26px}
+.tile .c{padding:16px 18px}
+.tile h3{font-size:21px;margin-bottom:4px}
+.photo{margin-right:12px;box-shadow:12px 12px 0 var(--acc)}
+.photo img{aspect-ratio:16/10}
+}
