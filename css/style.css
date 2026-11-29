@@ -382,26 +382,39 @@ nav.menu a{font-size:17px;padding:10px 9px}
 .stars{--r:100%;font-size:20px;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,#f5b400 var(--r),var(--e,#ffffff44) var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
 .rating b{font-weight:800}
 
-/* Google-Bewertungen auf der Startseite: durchlaufende Zitat-Karten (pausiert bei Hover/Fokus, ruhig bei reduzierter Bewegung) */
+/* Google-Bewertungen auf der Startseite: eigene dunkelblaue Fläche, helle Karten, große Gesamtnote */
 .voices[hidden],.reviews[hidden]{display:none}
-.voices{padding-inline:0}
+.voices{padding-inline:0;background:#11205a;color:#fff}
+.voices h2{color:#fff}
+.voices .lead{color:#c9d3ef}
+.voices .kick{color:#ffb374}
 .vhead{padding-inline:max(5vw,16px)}
+.vsum{display:flex;align-items:center;gap:18px;margin:6px 0 22px;font-size:17px;color:#e6ecfb;line-height:1.35}
+.vsum .vbig{font-size:clamp(56px,7vw,84px);font-weight:800;line-height:1;color:#fff;letter-spacing:-.02em}
+.vsum .stars{font-size:26px;letter-spacing:3px;--e:#ffffff44}
 .marq{position:relative;overflow:hidden;margin-top:34px}
-.marq::before,.marq::after{content:"";position:absolute;inset-block:0;width:10%;z-index:2;pointer-events:none}
-.marq::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
-.marq::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
-.vtrack{--dur:70s;display:flex;align-items:stretch;gap:16px;width:max-content;padding:4px 16px;animation:vmq var(--dur) linear infinite}
+.marq::before,.marq::after{content:"";position:absolute;inset-block:0;width:8%;z-index:2;pointer-events:none}
+.marq::before{left:0;background:linear-gradient(90deg,#11205a,transparent)}
+.marq::after{right:0;background:linear-gradient(270deg,#11205a,transparent)}
+.vtrack{--dur:70s;display:flex;align-items:stretch;gap:18px;width:max-content;padding:8px 18px 14px;animation:vmq var(--dur) linear infinite}
 .marq:hover .vtrack,.marq:focus-within .vtrack{animation-play-state:paused}
-@keyframes vmq{to{transform:translateX(calc(-50% - 8px))}}
-.vcard{flex:0 0 auto;width:min(340px,80vw);display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;background:var(--sky)}
-.vcard header{display:flex;align-items:center;gap:12px}
-.vav{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-weight:800;font-size:15px}
-.vcard b{display:block;line-height:1.2}
-.vcard b a{text-decoration:none}.vcard b a:hover{text-decoration:underline}
-.vwhen{display:block;font-size:14px;color:var(--mute);margin-top:3px}
-.vwhen .stars{font-size:15px;letter-spacing:1px;--e:#9aa3b8}
-.vcard blockquote{margin:0;font-size:16px;line-height:1.62;white-space:pre-line;quotes:"„" "“"}
-.vcard blockquote::before{content:open-quote}.vcard blockquote::after{content:close-quote}
+@keyframes vmq{to{transform:translateX(calc(-50% - 9px))}}
+.vcard{position:relative;flex:0 0 auto;width:min(360px,82vw);display:flex;flex-direction:column;gap:14px;padding:26px 24px 24px;border-radius:14px;background:#fff;color:#101a33;box-shadow:0 18px 40px -18px #000c}
+.vcard::before{content:"\201C";position:absolute;right:20px;top:2px;font-size:84px;line-height:1;font-weight:800;color:#f2802b;opacity:.9}
+.vcard header{display:flex;align-items:center;gap:12px;padding-right:44px}
+.vav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#f2802b;color:#1f1206;font-weight:800;font-size:16px}
+.vcard b{display:block;line-height:1.2;font-size:17px}
+.vcard b a{text-decoration:none;color:#101a33}.vcard b a:hover{text-decoration:underline}
+.vwhen{display:block;font-size:14px;color:#4d5a75;margin-top:4px}
+.vwhen .stars{font-size:17px;letter-spacing:1px;--e:#c7cee0}
+.vcard blockquote{margin:0;font-size:17px;line-height:1.62;white-space:pre-line}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .vnote{margin:22px auto 0;max-width:none;text-align:center;font-size:15px}
+.vnote a{color:#fff}
+@media(max-width:700px){.vsum{gap:14px}}
 @media(prefers-reduced-motion:reduce){.vtrack{animation:none;width:auto;overflow-x:auto}.marq{overflow-x:auto}.vcard[aria-hidden="true"]{display:none}}
+
+/* Buttons: im Dunkelmodus gut erkennbar (vorher Dunkelblau auf Dunkelblau) */
+.btn.dark{background:light-dark(var(--deep),#fff);color:light-dark(#fff,var(--deeper))}
+.btn.line{border-color:light-dark(var(--deep),#fff);color:light-dark(var(--deep),#fff)}
+.btn.dark:hover,.btn.line:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}

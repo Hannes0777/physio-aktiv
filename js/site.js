@@ -16,6 +16,7 @@ const REVIEWS={rating:4.4,count:74,asOf:'2026-11-29',endpoint:'https://reviews-p
 const rt=$('#rating');
 const showRating=(rating,count)=>{if(!rt||!rating||!count)return;const r=Math.max(0,Math.min(5,Number(rating))),n=String(r).replace('.',',');
 rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${n}</b> von 5 · ${count} Bewertungen bei Google</span>`;
+const vm=$('#vsum');if(vm)vm.innerHTML=`<span class="vbig">${n}</span><span><span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><br>${count} Bewertungen bei Google</span>`;
 rt.setAttribute('aria-label',`Google-Bewertung ${n} von 5 Sternen bei ${count} Bewertungen`);rt.hidden=false};
 showRating(REVIEWS.rating,REVIEWS.count);
 const vs=$('#voices'),vt=$('#vtrack'),strip=$('.reviews');
