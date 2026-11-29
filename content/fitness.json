@@ -1,0 +1,41 @@
+{
+  "angebote": [
+    {
+      "label": "Herbstaktion",
+      "titel": "Startpaket geschenkt",
+      "text": "Für alle Fitness-Neukunden, die jetzt bei Fitness-Aktiv starten.",
+      "preis": ""
+    },
+    {
+      "label": "Kunden werben Kunden",
+      "titel": "Ein Gratismonat für Sie",
+      "text": "Bringen Sie Freunde mit: Für jedes neue Mitglied schenken wir Ihnen einen Monat.",
+      "preis": ""
+    }
+  ],
+  "ziele": [
+    "Neue Bewegungserfahrung und ein neues Körpergefühl",
+    "Mehr Leistungsfähigkeit und bessere Ausdauer",
+    "Ein gesundes Wohlfühlgewicht",
+    "Stressabbau, besseres Herz-Kreislauf-System, bessere Koordination",
+    "Osteoporosetraining und Aufrichtung der Haltung"
+  ],
+  "schritte": [
+    {
+      "titel": "Physiotherapeutischer Befund",
+      "text": "Wir schauen uns genau an, wo Sie stehen."
+    },
+    {
+      "titel": "Individueller Trainingsplan",
+      "text": "Abgestimmt auf Ihre Bedürfnisse und Ziele."
+    },
+    {
+      "titel": "Zwei Geräteeinweisungen",
+      "text": "Die zweite mit Kontrolle Ihrer Ausführung."
+    },
+    {
+      "titel": "Plan-Check alle 12 Wochen",
+      "text": "Und während des Trainings sind wir immer für Fragen da."
+    }
+  ]
+}

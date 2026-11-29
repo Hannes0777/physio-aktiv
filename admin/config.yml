@@ -107,3 +107,125 @@ collections:
               - { name: rolle, label: "Beruf / Qualifikation", widget: string }
               - { name: gruppe, label: "Gruppe", widget: select, options: [Leitung, Therapie, Training, Rezeption] }
               - { name: foto, label: "Foto (Hochformat, optional)", widget: image, required: false }
+
+  # ------------------------------------------------------------
+  - name: fitness
+    label: "💪 Fitness"
+    files:
+      - name: fitness
+        label: "Fitness-Seite"
+        file: content/fitness.json
+        description: "Angebote und Preise (erscheinen als eigener Abschnitt oben auf der Fitness-Seite; ohne Einträge wird er nicht angezeigt), die Ziele und die Schritte des Trainingsplans."
+        fields:
+          - name: angebote
+            label: "Angebote und Preise"
+            widget: list
+            required: false
+            summary: "{{fields.titel}} {{fields.preis}}"
+            fields:
+              - { name: label, label: "Etikett (z. B. Herbstaktion)", widget: string, required: false }
+              - { name: titel, label: "Überschrift", widget: string }
+              - { name: text, label: "Beschreibung", widget: text, required: false }
+              - { name: preis, label: "Preis (optional, z. B. 29 € pro Monat)", widget: string, required: false }
+          - { name: ziele, label: "Ihre Ziele (Aufzählung)", widget: list, field: { name: ziel, label: "Ziel", widget: string } }
+          - name: schritte
+            label: "Ihr persönlicher Trainingsplan (Schritte)"
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: "Überschrift", widget: string }
+              - { name: text, label: "Text", widget: string }
+
+  # ------------------------------------------------------------
+  - name: behandlungen
+    label: "🩺 Behandlungen"
+    files:
+      - name: behandlungen
+        label: "Physiotherapie: alle Behandlungen"
+        file: content/behandlungen.json
+        description: "Die aufklappbaren Behandlungen auf der Physiotherapie-Seite. Die Kategorie bestimmt die Gruppe (Filter). Behandlungen derselben Kategorie bitte hintereinander lassen."
+        fields:
+          - name: behandlungen
+            label: "Behandlungen"
+            widget: list
+            summary: "{{fields.name}} ({{fields.kategorie}})"
+            fields:
+              - { name: name, label: "Name", widget: string }
+              - { name: untertitel, label: "Untertitel (eine Zeile)", widget: string, required: false }
+              - { name: kategorie, label: "Kategorie", widget: select, options: [Bewegung, Manuell, Neurologie, Ergänzend] }
+              - { name: text, label: "Beschreibung (2–3 kurze Sätze, Absatz = Leerzeile)", widget: text }
+              - name: liste
+                label: "Aufzählung (optional, z. B. Verletzungsarten)"
+                widget: list
+                required: false
+                fields:
+                  - { name: titel, label: "Überschrift", widget: string }
+                  - { name: text, label: "Text", widget: string }
+              - { name: hilft_bei, label: "Hilft bei (3–5 Beschwerden, mit Komma)", widget: string, required: false }
+
+  # ------------------------------------------------------------
+  - name: karriere
+    label: "💼 Karriere"
+    files:
+      - name: karriere
+        label: "Karriere-Seite"
+        file: content/karriere.json
+        description: "Der Abschnitt 'Wer wir sind' und die Vorteile. Die Überschrift und die Stellenanzeige ganz oben stehen unter 'Seitentexte'."
+        fields:
+          - name: intro
+            label: "Wer wir sind"
+            widget: object
+            fields:
+              - { name: kick, label: "Kleine Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - { name: lead, label: "Einleitung", widget: text }
+              - { name: text, label: "Weiterer Text", widget: text }
+          - name: vorteile
+            label: "Vorteile"
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: kategorie, label: "Stichwort (z. B. Gehalt)", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - { name: text, label: "Text", widget: text }
+
+  # ------------------------------------------------------------
+  - name: kontakt
+    label: "📞 Kontaktdaten"
+    files:
+      - name: kontakt
+        label: "Adresse, Telefon, E-Mail"
+        file: content/kontakt.json
+        description: "Wirkt auf der ganzen Website (Fußzeile, Kontaktseite, Knöpfe, Texte). Impressum und Datenschutz müssen bei einer Änderung von Hand angepasst werden."
+        fields:
+          - { name: strasse, label: "Straße und Hausnummer", widget: string }
+          - { name: plz_ort, label: "PLZ und Ort", widget: string }
+          - { name: telefon, label: "Telefon (z. B. 07181 253232)", widget: string }
+          - { name: email, label: "E-Mail", widget: string }
+          - { name: parken, label: "Hinweis zum Parken", widget: text, required: false }
+
+  # ------------------------------------------------------------
+  - name: seiten
+    label: "📝 Seitentexte"
+    files:
+      - name: seiten
+        label: "Überschriften und Einleitungen aller Seiten"
+        file: content/seiten.json
+        description: "Die große Überschrift und der kurze Text ganz oben auf jeder Seite. Auf der Startseite markiert *Stern* um ein Wort die orange Hervorhebung."
+        fields:
+          - name: startseite
+            label: "Startseite"
+            widget: object
+            fields:
+              - { name: kick, label: "Kleine Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift (*Wort* wird orange)", widget: string }
+              - { name: text, label: "Text (Computer und Tablet)", widget: text }
+              - { name: text_kurz, label: "Kurzer Satz (Handy)", widget: string }
+          - { name: physiotherapie, label: "Physiotherapie", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text", widget: text } ] }
+          - { name: rueckentraining, label: "Rückentraining", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text", widget: text } ] }
+          - { name: fitness, label: "Fitness", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text", widget: text } ] }
+          - { name: kurse, label: "Kurse und Reha", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text", widget: text } ] }
+          - { name: ernaehrung, label: "Ernährung", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text", widget: text } ] }
+          - { name: team, label: "Team", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text", widget: text } ] }
+          - { name: karriere, label: "Karriere (hier steht auch die offene Stelle)", widget: object, fields: [ { name: kick, label: "Kleine Zeile", widget: string }, { name: titel, label: "Überschrift", widget: string }, { name: text, label: "Text / Stellenanzeige", widget: text } ] }
+          - { name: kontakt, label: "Kontakt", widget: object, fields: [ { name: titel, label: "Überschrift", widget: string } ] }

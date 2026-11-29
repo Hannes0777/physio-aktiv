@@ -13,6 +13,41 @@ const set=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.textContent=
 set('dealTag',d.label);set('dealTitle',d.titel)}).catch(()=>{})}
 
 
+/* Seitentexte (Überschriften, Einleitung) aus content/seiten.json */
+{const page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+const key={index:'startseite'}[page]||page;
+getJSON('content/seiten.json').then(d=>{const p=d&&d[key];if(!p)return;
+const setT=(el,v)=>{if(el&&v)el.textContent=v};
+if(key==='startseite'){const h=$('.hero h1');
+if(h&&p.titel){h.innerHTML=esc(p.titel).replace(/\*([^*]+)\*/g,'<em>$1</em>')}
+setT($('.hero .kick'),p.kick);setT($('.hero .lg'),p.text);setT($('.hero .sm'),p.text_kurz)}
+else if(key==='kontakt'){setT($('.contact h1'),p.titel)}
+else{setT($('.phead h1'),p.titel);setT($('.phead .kick'),p.kick);setT($('.phead p'),p.text)}})}
+
+/* Kontaktdaten: ersetzen Adresse, Telefon, E-Mail überall auf der Seite (content/kontakt.json) */
+getJSON('content/kontakt.json').then(d=>{if(!d)return;
+const OLD={telefon:'07181 253232',email:'info@p-aktiv.de',strasse:'Arnoldstr. 5',plz_ort:'73614 Schorndorf'};
+const rep=[];['telefon','email','strasse','plz_ort'].forEach(k=>{if(d[k]&&String(d[k]).trim()&&d[k]!==OLD[k])rep.push([OLD[k],String(d[k]).trim()])});
+if(rep.length){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode;if(n.parentElement&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName))nodes.push(n)}
+nodes.forEach(n=>{let t=n.nodeValue;rep.forEach(([a,b])=>{t=t.split(a).join(b)});if(t!==n.nodeValue)n.nodeValue=t})}
+if(d.telefon&&d.telefon!==OLD.telefon){const digits=String(d.telefon).replace(/[^\d+]/g,'').replace(/^0/,'+49');document.querySelectorAll('a[href^="tel:+497181253232"]').forEach(a=>a.setAttribute('href','tel:'+digits))}
+if(d.email&&d.email!==OLD.email&&/^[^\s@"'<>]+@[^\s@"'<>]+$/.test(d.email))document.querySelectorAll('a[href^="mailto:info@p-aktiv.de"]').forEach(a=>a.setAttribute('href','mailto:'+d.email));
+const pk=$('#parkenText');if(pk&&d.parken)pk.textContent=d.parken});
+
+/* Karriere aus dem CMS */
+{const vl=$('#vorteileList');
+if(vl)getJSON('content/karriere.json').then(d=>{if(!d)return;
+if(d.intro){const i=d.intro,set=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.textContent=v};set('kIntroKick',i.kick);set('kIntroTitle',i.titel);set('kIntroLead',i.lead);set('kIntroText',i.text)}
+if(Array.isArray(d.vorteile)&&d.vorteile.length)vl.innerHTML=d.vorteile.map(v=>`<div class="card"><span class="k">${esc(v.kategorie||'')}</span><h3>${esc(v.titel||'')}</h3><p>${esc(v.text||'')}</p></div>`).join('')})}
+
+/* Fitness aus dem CMS: Angebote, Ziele, Trainingsplan-Schritte */
+{const ol=$('#offerList');
+if(ol)getJSON('content/fitness.json').then(d=>{if(!d)return;
+if(Array.isArray(d.angebote)){const items=d.angebote.filter(a=>a&&a.titel);
+if(items.length){ol.innerHTML=items.map(a=>`<div class="offer"><div><span class="k">${esc(a.label||'')}</span><h3>${esc(a.titel)}</h3>${a.text?`<p>${esc(a.text)}</p>`:''}</div>${a.preis?`<b class="offerprice">${esc(a.preis)}</b>`:''}</div>`).join('');$('#angebote').hidden=false}}
+const zl=$('#zieleList');if(zl&&Array.isArray(d.ziele)&&d.ziele.length)zl.innerHTML=d.ziele.map(z=>`<li>${esc(z)}</li>`).join('');
+const sl=$('#schritteList');if(sl&&Array.isArray(d.schritte)&&d.schritte.length)sl.innerHTML=d.schritte.map((s,i)=>`<li><span class="n">${i+1}</span><div><h3>${esc(s.titel||'')}</h3><p>${esc(s.text||'')}</p></div></li>`).join('')})}
+
 /* Menü */
 const b=$('#burger'),m=$('#menu');
 if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)})}
@@ -87,28 +122,40 @@ return `<div class="crew"><h2>${g} <small>${ps.length} ${ps.length===1?'Person':
 const parent=crews[0].parentElement;crews.forEach(c=>c.remove());parent.insertAdjacentHTML('beforeend',html)})}
 
 
-/* Behandlungen filtern */
-const fl=$('#filters');
-if(fl){const items=[...document.querySelectorAll('[data-cat]')];const cats=['Alle',...new Set(items.map(i=>i.dataset.cat))];let cur='Alle';
-const r=()=>{fl.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');items.forEach(i=>i.hidden=!(cur==='Alle'||i.dataset.cat===cur))};
-fl.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){cur=c.dataset.c;r()}});r()}
-
 /* Team-Karussell */
 const reel=$('#reel');
 if(reel){const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})}
 
-/* Behandlungen: Kategorien aufklappbar (nur Handy/Tablet, am Desktop gelten die Filter) */
-{const list=$('.acc-list');
-if(list&&matchMedia('(max-width:899px)').matches){const items=[...list.querySelectorAll('details[data-cat]')];const seen=[];
+/* Behandlungen: Filter (Desktop) und aufklappbare Kategorien (Handy/Tablet). Wird nach dem Laden aus dem CMS erneut ausgeführt. */
+let filterCur='Alle';
+const initTreat=()=>{
+const list=$('.acc-list');if(!list)return;
+const items=[...list.querySelectorAll('details[data-cat]')];
+const fl=$('#filters');
+if(fl){const cats=['Alle',...new Set(items.map(i=>i.dataset.cat))];if(!cats.includes(filterCur))filterCur='Alle';
+const r=()=>{fl.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===filterCur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');items.forEach(i=>i.hidden=!(filterCur==='Alle'||i.dataset.cat===filterCur))};
+if(!fl.dataset.bound){fl.dataset.bound='1';fl.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){filterCur=c.dataset.c;fl.__r()}})}
+fl.__r=r;r()}
+list.querySelectorAll('.catbtn').forEach(b=>b.remove());
+if(matchMedia('(max-width:899px)').matches){const seen=[];
 items.forEach(it=>{const c=it.dataset.cat;if(seen.includes(c))return;seen.push(c);
 const grp=items.filter(x=>x.dataset.cat===c);
 const b=document.createElement('button');b.type='button';b.className='catbtn';b.setAttribute('aria-expanded','false');
 b.innerHTML=`<span>${esc(c)}<small>${grp.length} Behandlungen</small></span>`;
-grp.forEach(x=>x.classList.add('gclosed'));
+grp.forEach(x=>{x.classList.add('gclosed');x.hidden=false});
 b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);grp.forEach(x=>x.classList.toggle('gclosed',!open))});
-list.insertBefore(b,it)})}}
+list.insertBefore(b,it)})}};
+initTreat();
+{const list=$('.acc-list');
+if(list)getJSON('content/behandlungen.json').then(d=>{if(!d||!Array.isArray(d.behandlungen)||!d.behandlungen.length)return;
+list.innerHTML=d.behandlungen.map(b=>{const paras=String(b.text||'').split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+const ul=Array.isArray(b.liste)&&b.liste.length?`<ul>${b.liste.map(l=>`<li><b>${esc(l.titel||'')}:</b> ${esc(l.text||'')}</li>`).join('')}</ul>`:'';
+const helps=b.hilft_bei?`<p class="helps"><b>Hilft bei:</b> <strong>${esc(b.hilft_bei)}</strong></p>`:'';
+return `<details data-cat="${esc(b.kategorie||'')}"><summary>${esc(b.name||'')}${b.untertitel?`<small>${esc(b.untertitel)}</small>`:''}</summary><div class="body">${paras}${ul}${helps}</div></details>`}).join('');
+const h2=document.querySelector('#filters')?.closest('div')?.querySelector('h2');if(h2&&/Behandlungsformen/.test(h2.textContent))h2.textContent=d.behandlungen.length+' Behandlungsformen';
+initTreat()})}
 
 /* Team-Filter */
 const tg=$('#teamGroups');

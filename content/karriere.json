@@ -1,0 +1,40 @@
+{
+  "intro": {
+    "kick": "Wer wir sind",
+    "titel": "Ein familiäres Team mit Platz zum Wachsen.",
+    "lead": "Aktuell arbeiten bei uns 7 Physiotherapeuten, ein Masseur, 4 Rezeptionsfachkräfte und weitere Teilzeitkräfte. Weil wir unser Angebot ausbauen, suchen wir Verstärkung.",
+    "text": "Du arbeitest weitgehend eigenverantwortlich und kannst dich ganz auf deine Patienten konzentrieren. Termine, Telefon und Zusatzverordnungen übernimmt unsere Rezeption."
+  },
+  "vorteile": [
+    {
+      "kategorie": "Sicherheit",
+      "titel": "Krisensicher und familiär",
+      "text": "Wir unterstützen uns gegenseitig, mit guter Work-Life-Balance und angenehmem Arbeitsumfeld."
+    },
+    {
+      "kategorie": "Abwechslung",
+      "titel": "Breites Behandlungsspektrum",
+      "text": "Manuelle Therapie, Lymphdrainage, Bobath und mehr, Schwerpunkt Orthopädie und Neurologie, dazu MTT und Zirkeltraining."
+    },
+    {
+      "kategorie": "Gehalt",
+      "titel": "Sehr gute Vergütung",
+      "text": "Unbefristeter Vertrag, netto-optimiertes Gehalt, betriebliche Altersvorsorge, Fahrt- und Fortbildungszuschüsse."
+    },
+    {
+      "kategorie": "Freizeit",
+      "titel": "Flexibel arbeiten",
+      "text": "Überdurchschnittlich viele Urlaubstage, zwei Zusatztage für besondere Anlässe, Option auf eine 4-Tage-Woche."
+    },
+    {
+      "kategorie": "Organisation",
+      "titel": "Du behandelst, wir organisieren",
+      "text": "Die Rezeption kümmert sich um Terminvergabe, Telefon und physikalische Zusatzverordnungen."
+    },
+    {
+      "kategorie": "Lage",
+      "titel": "Zentral in Schorndorf",
+      "text": "Großer Pausenraum mit Küche, Umkleide, Restaurants und Cafés in der Nähe, Parkhaus direkt gegenüber."
+    }
+  ]
+}

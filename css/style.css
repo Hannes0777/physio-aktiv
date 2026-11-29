@@ -538,3 +538,13 @@ nav.menu a{font-size:17px;padding:10px 9px}
 @media(max-width:699px){.hero .rating{max-width:calc(100% - 76px);font-size:14px;gap:8px}.hero .rating .stars{font-size:17px;letter-spacing:1px}}
 @media(max-width:699px){.rating .stars{flex:none;white-space:nowrap}.chip-deal{gap:8px;padding:6px 12px 6px 6px;font-size:14px}.chip-deal b{padding:4px 9px;font-size:11px;letter-spacing:.04em}.chip-deal i{width:24px;height:24px;font-size:14px}}
 @media(max-width:699px){.hero .rating .rl{display:none}.hero .rating{white-space:nowrap}}
+
+/* Fitness: Angebote als schlichte Zeilen */
+.offers[hidden]{display:none}
+.offerlist{margin-top:24px;border-top:2px solid var(--ink)}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.offer .k{color:var(--acc)}
+.offer h3{margin:2px 0 4px;font-size:clamp(20px,2.2vw,26px)}
+.offer p{margin:0;color:var(--mute)}
+.offerprice{flex:none;font-size:clamp(22px,2.6vw,32px);color:var(--acc);white-space:nowrap}
+@media(max-width:600px){.offer{flex-direction:column;align-items:flex-start;gap:8px}}

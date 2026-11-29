@@ -1,0 +1,46 @@
+{
+  "startseite": {
+    "kick": "Physiotherapie + Medizinische Fitness in Schorndorf",
+    "titel": "Wieder schmerzfrei *aktiv* werden.",
+    "text": "Auf dem Rezept steht Physiotherapie, im Plan steht Training: In der Arnoldstraße 5 in Schorndorf geht beides ineinander über. 20 Menschen betreuen Sie, vom ersten Termin bis zum Rehasport im Verein.",
+    "text_kurz": "Physiotherapie, Training und Rehasport unter einem Dach in Schorndorf."
+  },
+  "physiotherapie": {
+    "kick": "Physio-Aktiv",
+    "titel": "Physiotherapie, auf Sie abgestimmt.",
+    "text": "Unsere Therapeuten sind auf viele Gebiete spezialisiert. Alle Behandlungen gibt es auf ärztliche Verordnung oder privat, für Patienten aus Schorndorf, Waiblingen und Umgebung."
+  },
+  "rueckentraining": {
+    "kick": "FPZ-Erfahrung trifft DAVID Health",
+    "titel": "Für einen starken Rücken und mehr Lebensqualität.",
+    "text": "Wissenschaftlich fundiertes Rückentraining mit messbaren Fortschritten und persönlicher Betreuung. Ein international erfolgreiches Konzept, das in vielen Kliniken und Gesundheitszentren eingesetzt wird."
+  },
+  "fitness": {
+    "kick": "Fitness-Aktiv",
+    "titel": "Ihr medizinisches Fitnessstudio in Schorndorf.",
+    "text": "Training unter Anleitung von medizinisch ausgebildetem Fachpersonal, kombinierbar mit individueller Physiotherapie."
+  },
+  "kurse": {
+    "kick": "Gesundheit und Wohlbefinden",
+    "titel": "Kurse, Rehasport und Reha-Nachsorge.",
+    "text": "Alle Kurse werden von qualifizierten Therapeuten und Trainern betreut. Probestunden sind jederzeit möglich, den aktuellen Kursplan gibt es an der Rezeption."
+  },
+  "ernaehrung": {
+    "kick": "Ernährung",
+    "titel": "Ernährung ist der Schlüssel zur Gesundheit.",
+    "text": "Ohne Verbote und ohne Verzicht: ein gesunder Mix auf dem Teller, der lange satt macht und Ihren Körper mit allen wichtigen Nährstoffen versorgt."
+  },
+  "team": {
+    "kick": "Das sind wir",
+    "titel": "20 Menschen, die Sie bewegen.",
+    "text": "Physiotherapeuten mit vielen Zusatzqualifikationen, Trainer, Übungsleiter für Rehasport und ein Rezeptionsteam, das Ihnen Termine, Telefon und Verordnungen abnimmt."
+  },
+  "karriere": {
+    "kick": "Karriere",
+    "titel": "Verstärke unser Team in Schorndorf.",
+    "text": "Wir suchen ab sofort einen Physiotherapeuten (m/w/d) in Voll- oder Teilzeit. Deine Aufgaben passen wir an deine Interessen und Qualifikationen an."
+  },
+  "kontakt": {
+    "titel": "Wir freuen uns auf Sie."
+  }
+}

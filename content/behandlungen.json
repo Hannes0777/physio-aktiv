@@ -1,0 +1,153 @@
+{
+  "behandlungen": [
+    {
+      "name": "Krankengymnastik",
+      "untertitel": "Nach Befund, Krankheitsbild und Alter",
+      "kategorie": "Bewegung",
+      "text": "Wir planen Ihre Behandlung nach Befund, Beruf, Alter und Alltag. Das Spektrum reicht von Muskeln und Gelenken über Nervenerkrankungen und Atemwege bis zu Schwangerschaft und Kinderheilkunde.\n\nÜbungen für zu Hause gehören immer dazu.",
+      "liste": [],
+      "hilft_bei": "Muskel-, Knochen- und Gelenkproblemen, Folgen eines Schlaganfalls, Multipler Sklerose, Atemwegserkrankungen, Inkontinenz"
+    },
+    {
+      "name": "Krankengymnastik am Gerät (KGG)",
+      "untertitel": "Reha nach OP, Knochenbrüchen und Gelenkverletzungen",
+      "kategorie": "Bewegung",
+      "text": "Sie trainieren an medizinischen Geräten, Zugapparaten und mit Hanteln oder Gummibändern. Das stärkt Kraft, Ausdauer und Koordination nach Verletzungen und beugt Verschleiß vor.\n\nDie Methoden kommen aus dem Profisport; danach passt medizinisches Fitnesstraining in der Kleingruppe.",
+      "liste": [],
+      "hilft_bei": "Reha nach OP, Knochenbrüchen, Bandscheibenproblemen, Kreuzbandverletzungen, künstlicher Hüfte"
+    },
+    {
+      "name": "Sportphysiotherapie",
+      "untertitel": "Schnell und sicher zurück in Training und Wettkampf",
+      "kategorie": "Bewegung",
+      "text": "Wir behandeln verletzte Sportlerinnen und Sportler, planen Training für Gesunde und begleiten die Erholung nach harter Belastung.",
+      "liste": [
+        {
+          "titel": "Muskeln und Sehnen",
+          "text": "Zerrung, Muskelfaserriss, Achillessehne, Tennis- und Golferarm"
+        },
+        {
+          "titel": "Bänder und Knochen",
+          "text": "Kreuzbandriss, Außenbandriss, Sprunggelenk, Schultereckgelenk, nach OP oder konservativ"
+        },
+        {
+          "titel": "Gelenke",
+          "text": "Stauchung, Kapselverletzung, Schleimbeutelentzündung, Arthrose, Überlastung"
+        }
+      ],
+      "hilft_bei": "Zerrungen, Bänderrissen, Sehnenreizungen, Überlastung"
+    },
+    {
+      "name": "Beckenbodengymnastik",
+      "untertitel": "Stark und straff, auch vorbeugend",
+      "kategorie": "Bewegung",
+      "text": "Nach einer kurzen Erklärung lernen Sie, den Beckenboden bewusst anzuspannen. Danach üben Sie im Liegen, auf dem Gymnastikball und im Alltag.\n\nEin kräftiger Beckenboden stabilisiert den unteren Rücken und stützt die inneren Organe.",
+      "liste": [],
+      "hilft_bei": "Blasenschwäche, Instabilität im unteren Rücken, Vorbeugung, nach der Geburt"
+    },
+    {
+      "name": "Atemtherapie",
+      "untertitel": "Für Lunge und Atemwege",
+      "kategorie": "Bewegung",
+      "text": "Mit Griffen und Übungen regulieren wir Ihre Atmung, lösen Schleim und kräftigen die Atemmuskeln. Das vergrößert die nutzbare Lungenkapazität.\n\nFür zu Hause empfehlen wir ein kleines Atemgerät.",
+      "liste": [],
+      "hilft_bei": "chronischer Bronchitis, Asthma, festsitzendem Schleim, Vorbeugung von Lungenentzündungen"
+    },
+    {
+      "name": "Schlingentisch / Extension",
+      "untertitel": "Entlastung wie im Wasser",
+      "kategorie": "Bewegung",
+      "text": "Ihr Körper oder einzelne Gliedmaßen hängen in Schlingen und Seilen, Bewegung fühlt sich dadurch fast schwerelos an. Das entspannt, entlastet die Bandscheiben und lindert Schmerzen.\n\nBei der Extension kommt ein sanfter Zug dazu.",
+      "liste": [],
+      "hilft_bei": "Bandscheibenbeschwerden, Schmerzen, Verspannungen, mangelnder Stabilität"
+    },
+    {
+      "name": "Manuelle Therapie",
+      "untertitel": "Blockierte Gelenke lösen",
+      "kategorie": "Manuell",
+      "text": "Therapeuten mit mehrjähriger Zusatzausbildung finden blockierte Gelenke und lösen sie mit speziellen Handgriffen.\n\nWir suchen die Ursache und schauen auch auf Haltung bei Arbeit und Hobby.",
+      "liste": [],
+      "hilft_bei": "blockierten Gelenken, eingeschränkter Beweglichkeit, schmerzhaften Bewegungen, Haltungsproblemen"
+    },
+    {
+      "name": "Klassische Massage",
+      "untertitel": "Lockert Verspannungen",
+      "kategorie": "Manuell",
+      "text": "Wir lockern verspannte Muskeln, fördern die Durchblutung und unterstützen die Erholung. Möglich auf Rezept, privat oder als Hausbesuch.",
+      "liste": [],
+      "hilft_bei": "Verspannungen, Durchblutungsstörungen, Erholung nach Belastung"
+    },
+    {
+      "name": "Manuelle Lymphdrainage",
+      "untertitel": "Das Mittel gegen Ödeme",
+      "kategorie": "Manuell",
+      "text": "Mit sanften, kreisenden und pumpenden Griffen leiten wir gestaute Lymphflüssigkeit ab. Bei Beinschwellungen folgt danach immer ein Kompressionsverband oder -strumpf.\n\nDie Schwellung geht zurück, Spannungsschmerzen lassen nach.",
+      "liste": [],
+      "hilft_bei": "Schwellungen nach Operationen, nach Lymphknotenentfernung, Thrombose, Venenschwäche"
+    },
+    {
+      "name": "Bindegewebsmassage",
+      "untertitel": "Über die Reflexzonen wirken",
+      "kategorie": "Manuell",
+      "text": "Mit ziehenden Griffen behandeln wir Bindegewebe und Faszien. Über die Reflexzonen wirkt das auch auf Wirbelsäule, Bandscheiben und innere Organe.",
+      "liste": [],
+      "hilft_bei": "Rückenbeschwerden, Muskelbeschwerden, Gelenkbeschwerden in Armen und Beinen"
+    },
+    {
+      "name": "CMD-Kiefergelenksbehandlung",
+      "untertitel": "Bei Kiefer-, Kopf- und Nackenschmerzen",
+      "kategorie": "Manuell",
+      "text": "Wir behandeln das Kiefergelenk, wenn es nicht rund läuft. Die Ursache kann auch woanders liegen, etwa nach Zahnbehandlungen, bei Beckenschiefstand oder an der Halswirbelsäule.",
+      "liste": [],
+      "hilft_bei": "Kieferschmerzen, Knirschen oder Knacken, eingeschränkter Mundöffnung, Kopfschmerzen, Rückenschmerzen"
+    },
+    {
+      "name": "Bobath-Therapie",
+      "untertitel": "Nach Schlaganfall und bei neurologischen Erkrankungen",
+      "kategorie": "Neurologie",
+      "text": "Das Gehirn kann sich umorganisieren: Gesunde Bereiche lernen Aufgaben neu. Durch häufiges, gezieltes Üben werden Bewegungen neu angebahnt, im Mittelpunkt stehen Alltagsbewegungen.\n\nGeeignet für Kinder und Erwachsene.",
+      "liste": [],
+      "hilft_bei": "Schlaganfall, Multipler Sklerose, Schädel-Hirn-Trauma, Morbus Parkinson, Nervenschädigungen"
+    },
+    {
+      "name": "PNF-Behandlung",
+      "untertitel": "Optimale Bewegungsmuster fördern",
+      "kategorie": "Neurologie",
+      "text": "Der Therapeut führt Ihre Bewegung mit den Händen oder setzt gezielt Widerstand. So helfen die starken Muskeln einer Kette dem schwachen Muskel, sich aufzubauen.",
+      "liste": [],
+      "hilft_bei": "neurologischen Störungen, Muskelschwäche, gestörten Bewegungsmustern"
+    },
+    {
+      "name": "Elektrotherapie / Ultraschall",
+      "untertitel": "Wie im Profisport",
+      "kategorie": "Ergänzend",
+      "text": "Bei der Elektrotherapie fließt über Elektroden ein Heilstrom durch den Körper, je nach Beschwerde mit anderem Programm. Der Ultraschall erzeugt mit einem Schallkopf und Gel Tiefenwärme.",
+      "liste": [],
+      "hilft_bei": "Verspannungen, Entzündungen, Schmerzen, Durchblutungsstörungen, Muskelschwäche"
+    },
+    {
+      "name": "Sport- und Kinesiotaping",
+      "untertitel": "Unterstützende Klebetechniken",
+      "kategorie": "Ergänzend",
+      "text": "Elastische Tapes werden auf die Haut geklebt, fördern die Durchblutung und unterstützen das Lymphsystem. Wir bieten auch Fascial Performance und Sporttapes an.",
+      "liste": [],
+      "hilft_bei": "Verspannungen, Band- und Sehnenproblemen, Sportverletzungen, Kopfschmerzen, Lymphödemen"
+    },
+    {
+      "name": "Kältetherapie / Heiße Rolle",
+      "untertitel": "Natürliche thermische Wirkung",
+      "kategorie": "Ergänzend",
+      "text": "Kälte lindert Schmerzen und hemmt Entzündungen, später folgt Wärme. Bei der Heißen Rolle betupfen wir die Körperregion etwa 10 Minuten mit einem aufgerollten, heißen Handtuch.\n\nNach einer Knie-OP kühlen Sie meist zuerst 5 bis 10 Minuten.",
+      "liste": [],
+      "hilft_bei": "Schmerzen, Entzündungen, Beschwerden nach einer Knie-OP"
+    },
+    {
+      "name": "Fango / Infrarot",
+      "untertitel": "Wärme tanken und entspannen",
+      "kategorie": "Ergänzend",
+      "text": "Fango-Packungen aus Heilerde, Moor und Paraffin halten die Wärme über 20 Minuten und entspannen die Muskeln. Der Infrarotstrahler wärmt einzelne Stellen sanfter und oberflächlicher, auch im Sitzen.",
+      "liste": [],
+      "hilft_bei": "Verspannungen, Schmerzen, geringer Durchblutung"
+    }
+  ]
+}
