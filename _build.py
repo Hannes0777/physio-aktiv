@@ -33,12 +33,12 @@ def header(cur):
     return f"""<header class="top">
   <div class="r1">
     <a class="logo" href="index.html" aria-label="Physio-Aktiv Startseite"><img src="img/logo.png" alt="Physio-Aktiv – Physiotherapie + Med. Fitness" width="148" height="40"></a>
-    <div class="reach"><a class="tel" href="tel:+497181253232"><small>Anrufen</small>07181 253232</a><a class="btn acc" href="kontakt.html#termin">Termin anfragen</a></div>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">☰</button>
-  </div>
   <nav class="menu" id="menu" aria-label="Hauptmenü">
       {links}
     </nav>
+    <div class="reach"><a class="tel" href="tel:+497181253232"><small>Anrufen</small>07181 253232</a><a class="btn acc" href="kontakt.html#termin">Termin anfragen</a></div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">☰</button>
+  </div>
 </header>
 """
 
