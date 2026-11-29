@@ -511,3 +511,14 @@ nav.menu a{font-size:17px;padding:10px 9px}
 @media(max-width:899px){.chip-deal{font-size:14.5px;padding:7px 14px 7px 7px}.hero-deal{padding-bottom:22px}}
 .chip-deal i{flex:none}
 @media(max-width:899px){.chip-deal{font-size:14px}.chip-deal b{padding:5px 11px;font-size:12px}.chip-deal i{width:26px;height:26px;font-size:15px}.hero-deal .in{padding-right:84px}}
+
+/* Startseite mobil: nur Überschrift, ein Satz, Termin-Knopf (+ Bewertung, Aktion) */
+.hero .sm{display:none}
+@media(max-width:699px){
+.hero .lg{display:none}
+.hero .sm{display:inline}
+.hero .kick{font-size:13px}
+.hero .acts{margin:20px 0 18px}
+.hero .acts .btn.ghost,.hero .status{display:none}
+.hero .rating{margin-top:0}
+}
