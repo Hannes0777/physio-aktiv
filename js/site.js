@@ -5,14 +5,13 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* Tabellen: Spaltenbeschriftung für die Mobil-Ansicht */
 document.querySelectorAll('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''});
 
-/* Aktions-Leiste: Inhalt kommt aus content/aktion.json (im CMS pflegbar). Ohne Datei bleibt der Text aus dem HTML stehen. */
-const pbar=$('#promoBar');
-if(pbar){fetch('content/aktion.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-if(!d||d.aktiv===false){pbar.hidden=true;return}
-const a=pbar.querySelector('a');if(!a)return;
-if(d.link&&/^(?:[a-z0-9_\-]+\.html(?:#[\w\-]*)?|#[\w\-]+|https?:\/\/[^\s"']+)$/i.test(d.link))a.setAttribute('href',d.link);
-const set=(c,v)=>{const el=a.querySelector(c);if(el&&v)el.textContent=v};
-set('.pb-tag',d.label);set('.pb-text',d.text);set('.pb-go',d.linktext)}).catch(()=>{})}
+/* Hauptaktion unter dem Hero: Inhalt kommt aus content/aktion.json (im CMS pflegbar). Ohne Datei bleibt der Text aus dem HTML stehen. */
+const deal=$('#dealMain');
+if(deal){fetch('content/aktion.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+if(!d)return;if(d.aktiv===false){deal.hidden=true;return}
+if(d.link&&/^(?:[a-z0-9_\-]+\.html(?:#[\w\-]*)?|#[\w\-]+|https?:\/\/[^\s"']+)$/i.test(d.link))deal.setAttribute('href',d.link);
+const set=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.textContent=v};
+set('dealTag',d.label);set('dealTitle',d.titel);set('dealText',d.text);set('dealGo',d.linktext)}).catch(()=>{})}
 
 /* Menü */
 const b=$('#burger'),m=$('#menu');
