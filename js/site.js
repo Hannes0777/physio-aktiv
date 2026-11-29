@@ -16,7 +16,7 @@ if(tk){const tw=["Physiotherapie","Manuelle Therapie","DAVID Rückentraining","M
 /* Google-Bewertung im Hero: zeigt sich nur, wenn echte Werte eingetragen sind.
    Eintragen: rating (z. B. 4.8) und count (z. B. 120) aus dem Google-Profil, dazu das Datum.
    Später ersetzbar durch einen Worker (Places API), der dieselben Felder liefert. */
-const REVIEWS={rating:null,count:null,asOf:null};
+const REVIEWS={rating:4.4,count:74,asOf:'2026-11-29'};
 const rt=$('#rating');
 if(rt&&REVIEWS.rating&&REVIEWS.count){const r=Math.max(0,Math.min(5,REVIEWS.rating));
 rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${String(r).replace('.',',')}</b> von 5 · ${REVIEWS.count} Bewertungen bei Google</span>`;
