@@ -18,11 +18,13 @@ const showRating=(rating,count)=>{if(!rt||!rating||!count)return;const r=Math.ma
 rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${n}</b> von 5 · ${count} Bewertungen bei Google</span>`;
 rt.setAttribute('aria-label',`Google-Bewertung ${n} von 5 Sternen bei ${count} Bewertungen`);rt.hidden=false};
 showRating(REVIEWS.rating,REVIEWS.count);
-const vs=$('#voices'),vl=$('#vlist'),strip=$('.reviews');
-const showVoices=list=>{if(!vs||!vl||!Array.isArray(list))return;const items=list.filter(v=>v&&v.text).slice(0,3);if(!items.length)return;
-vl.innerHTML=items.map(v=>{const r=Math.max(0,Math.min(5,Number(v.rating)||0));
-return `<div class="vitem"><blockquote>${esc(v.text)}</blockquote><div class="vmeta"><b>${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.author||'Google-Nutzer')}</a>`:esc(v.author||'Google-Nutzer')}</b>${r?`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span> <span class="sr">${r} von 5 Sternen</span><br>`:''}${esc(v.when||'')} bei Google</div></div>`}).join('');
-vs.hidden=false;if(strip)strip.hidden=true};
+const vs=$('#voices'),vt=$('#vtrack'),strip=$('.reviews');
+const initials=n=>(String(n||'G').replace(/[^\p{L}\s.]/gu,'').split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'G');
+const voiceCard=(v,hid)=>{const r=Math.max(0,Math.min(5,Number(v.rating)||0)),nm=esc(v.author||'Google-Nutzer');
+return `<article class="vcard"${hid?' aria-hidden="true"':''}><header><span class="vav" aria-hidden="true">${esc(initials(v.author))}</span><div><b>${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener"${hid?' tabindex="-1"':''}>${nm}</a>`:nm}</b><span class="vwhen">${r?`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span> <span class="sr">${r} von 5 Sternen, </span>`:''}${esc(v.when||'')}</span></div></header><blockquote>${esc(v.text)}</blockquote></article>`};
+const showVoices=list=>{if(!vs||!vt||!Array.isArray(list))return;const items=list.filter(v=>v&&v.text).slice(0,5);if(!items.length)return;
+vt.innerHTML=items.map(v=>voiceCard(v,false)).join('')+items.map(v=>voiceCard(v,true)).join('');
+vt.style.setProperty('--dur',Math.max(40,items.length*16)+'s');vs.hidden=false;if(strip)strip.hidden=true};
 if(rt&&REVIEWS.endpoint){fetch(REVIEWS.endpoint).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.rating&&d.count)showRating(d.rating,d.count);if(d)showVoices(d.reviews)}).catch(()=>{})}
 
 /* Öffnungszeiten */
