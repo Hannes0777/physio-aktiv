@@ -13,14 +13,16 @@ if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.se
 const tk=$('#ticker');
 if(tk){const tw=["Physiotherapie","Manuelle Therapie","DAVID Rückentraining","Medizinische Fitness","Rehasport","Lymphdrainage","Hausbesuche","Zirkeltraining","Sportphysiotherapie","T-RENA"];const one=tw.map(t=>`<span>${t}</span><i>●</i>`).join('');tk.innerHTML=one+one}
 
-/* Google-Bewertung im Hero: zeigt sich nur, wenn echte Werte eingetragen sind.
-   Eintragen: rating (z. B. 4.8) und count (z. B. 120) aus dem Google-Profil, dazu das Datum.
-   Später ersetzbar durch einen Worker (Places API), der dieselben Felder liefert. */
-const REVIEWS={rating:4.4,count:74,asOf:'2026-11-29'};
+/* Google-Bewertung im Hero: zeigt sich nur, wenn echte Werte vorliegen.
+   Fester Wert (Stand asOf) aus dem Google-Profil. Ist endpoint gesetzt, holt die Seite aktuelle Werte
+   von einem Worker (Places API) und nutzt bei Fehlern weiter den festen Wert. */
+const REVIEWS={rating:4.4,count:74,asOf:'2026-11-29',endpoint:null};
 const rt=$('#rating');
-if(rt&&REVIEWS.rating&&REVIEWS.count){const r=Math.max(0,Math.min(5,REVIEWS.rating));
-rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${String(r).replace('.',',')}</b> von 5 · ${REVIEWS.count} Bewertungen bei Google</span>`;
-rt.setAttribute('aria-label',`Google-Bewertung ${String(r).replace('.',',')} von 5 Sternen bei ${REVIEWS.count} Bewertungen`);rt.hidden=false}
+const showRating=(rating,count)=>{if(!rt||!rating||!count)return;const r=Math.max(0,Math.min(5,Number(rating))),n=String(r).replace('.',',');
+rt.innerHTML=`<span class="stars" style="--r:${r/5*100}%" aria-hidden="true">★★★★★</span><span><b>${n}</b> von 5 · ${count} Bewertungen bei Google</span>`;
+rt.setAttribute('aria-label',`Google-Bewertung ${n} von 5 Sternen bei ${count} Bewertungen`);rt.hidden=false};
+showRating(REVIEWS.rating,REVIEWS.count);
+if(rt&&REVIEWS.endpoint){fetch(REVIEWS.endpoint).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.rating&&d.count)showRating(d.rating,d.count)}).catch(()=>{})}
 
 /* Öffnungszeiten */
 const H=[["Montag",[7,20]],["Dienstag",[8,21]],["Mittwoch",[7,20]],["Donnerstag",[8,21]],["Freitag",[7,18],"nur Fitness"],["Samstag",[9,13]],["Sonntag",[9,13]]];
