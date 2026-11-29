@@ -1,0 +1,124 @@
+{
+  "personen": [
+    {
+      "name": "Jochen Pflaumer",
+      "rolle": "Praxisinhaber, Physiotherapeut, Heilpraktiker der Physiotherapie, FPZ Hüft-Knietherapeut",
+      "gruppe": "Leitung",
+      "foto": "img/t12.jpg"
+    },
+    {
+      "name": "Sabina Dorbert-Pflaumer",
+      "rolle": "Praxismanagerin",
+      "gruppe": "Leitung",
+      "foto": "img/t27.jpg"
+    },
+    {
+      "name": "Michael Ulmer",
+      "rolle": "Physiotherapeut, APM-Therapeut",
+      "gruppe": "Therapie",
+      "foto": "img/t24.jpg"
+    },
+    {
+      "name": "Lisa Hogh",
+      "rolle": "Physiotherapeutin, Sportlehrerin, FPZ Rückenschmerztherapeutin",
+      "gruppe": "Therapie",
+      "foto": "img/t25.jpg"
+    },
+    {
+      "name": "Kristin Schubert",
+      "rolle": "Physiotherapeutin, Sportlehrerin",
+      "gruppe": "Therapie",
+      "foto": "img/t31.jpg"
+    },
+    {
+      "name": "Ruben Schmid",
+      "rolle": "Physiotherapeut, Hausbesuche",
+      "gruppe": "Therapie",
+      "foto": "img/t26.jpg"
+    },
+    {
+      "name": "Ana Marques",
+      "rolle": "Physiotherapeutin",
+      "gruppe": "Therapie",
+      "foto": "img/t28.jpg"
+    },
+    {
+      "name": "Xhiliola Velika",
+      "rolle": "Physiotherapeutin, M. Sc. Physiotherapie, FPZ Rückenschmerztherapeutin",
+      "gruppe": "Therapie",
+      "foto": "img/t29.jpg"
+    },
+    {
+      "name": "Regina Weik",
+      "rolle": "Physiotherapeutin",
+      "gruppe": "Therapie",
+      "foto": ""
+    },
+    {
+      "name": "Amy Sieber",
+      "rolle": "Physiotherapeutin",
+      "gruppe": "Therapie",
+      "foto": ""
+    },
+    {
+      "name": "I. D.",
+      "rolle": "Physiotherapeut",
+      "gruppe": "Therapie",
+      "foto": ""
+    },
+    {
+      "name": "David Martinez",
+      "rolle": "Physiotherapeut, FPZ Rückenschmerztherapeut, lizenzierter Fitnesstrainer",
+      "gruppe": "Training",
+      "foto": "img/t34.jpg"
+    },
+    {
+      "name": "Jörg Durian",
+      "rolle": "Masseur, Lymphdrainagetherapeut, Übungsleiter Rehasport Orthopädie",
+      "gruppe": "Training",
+      "foto": "img/t33.jpg"
+    },
+    {
+      "name": "Alexander Westermeier",
+      "rolle": "Übungsleiter Rehasport Orthopädie, Fitnesstrainer, Fitnesskaufmann",
+      "gruppe": "Training",
+      "foto": ""
+    },
+    {
+      "name": "Sabine Melkun",
+      "rolle": "Übungsleiterin Rehasport Orthopädie, Kursleiterin",
+      "gruppe": "Training",
+      "foto": ""
+    },
+    {
+      "name": "Olga Blankenhagen",
+      "rolle": "Rezeption und Verwaltung",
+      "gruppe": "Rezeption",
+      "foto": "img/t30.jpg"
+    },
+    {
+      "name": "Silvia Jesse",
+      "rolle": "Rezeption",
+      "gruppe": "Rezeption",
+      "foto": "img/t32.jpg"
+    },
+    {
+      "name": "Alexandra Schimmel",
+      "rolle": "Rezeption und Verwaltung, Fitnesskauffrau, Übungsleiterin und Trainerin",
+      "gruppe": "Rezeption",
+      "foto": ""
+    },
+    {
+      "name": "Xenia Westermeier",
+      "rolle": "Rezeption und Verwaltung, Übungsleiterin Rehasport, Fitnesstrainerin, Kursleiterin",
+      "gruppe": "Rezeption",
+      "foto": ""
+    },
+    {
+      "name": "Muriel Birnbaum",
+      "rolle": "Rezeption und Verwaltung, Physiotherapeutin",
+      "gruppe": "Rezeption",
+      "foto": ""
+    }
+  ]
+}

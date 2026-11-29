@@ -1,0 +1,28 @@
+{
+  "kurse": [
+    {
+      "name": "Vitality",
+      "code": "KU-BE-VRWYSD",
+      "inhalt": "Ganzkörperkräftigung an computergesteuerten Vitality-Care-Geräten von Ergo-Fit. Aufwärmen am Cardiogerät, Gerätetraining, Dehnung und Balance in kleiner Gruppe. Mit 60-minütiger Einweisung.",
+      "umfang": "8 × 60 Min.",
+      "leitung": "Jochen Pflaumer",
+      "preis": "149 €"
+    },
+    {
+      "name": "ZirkelTrain",
+      "code": "KU-BE-F2JU2H",
+      "inhalt": "Aufwärmen, rund 35 Minuten Zirkeltraining an Profigeräten, dazu Balance, TRX und Dehnübungen.",
+      "umfang": "10 × 60 Min.",
+      "leitung": "Jochen Pflaumer",
+      "preis": "139 €"
+    },
+    {
+      "name": "RückenPOWER",
+      "code": "KU-BE-JKZQ4N",
+      "inhalt": "Wirbelsäulengymnastik mit Bodenübungen zur Kräftigung, Balance und Dehnung für einen starken Rücken.",
+      "umfang": "10 × 60 Min.",
+      "leitung": "David Martinez",
+      "preis": "139 €"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "kurse": [
+    {
+      "name": "Vitality",
+      "art": "Präventionskurs",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    },
+    {
+      "name": "ZirkelTrain",
+      "art": "Präventionskurs",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    },
+    {
+      "name": "RückenPOWER",
+      "art": "Präventionskurs",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    },
+    {
+      "name": "Wirbelsäulengymnastik",
+      "art": "Gymnastikkurs, für Mitglieder inklusive",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    },
+    {
+      "name": "Pilates",
+      "art": "Gymnastikkurs, für Mitglieder inklusive",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    },
+    {
+      "name": "Yoga Mobility",
+      "art": "Gymnastikkurs, für Mitglieder inklusive",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    },
+    {
+      "name": "Rehasport Orthopädie",
+      "art": "Reha-Aktiv e.V.",
+      "tag": "folgt",
+      "zeit": "folgt",
+      "raum": "folgt"
+    }
+  ]
+}

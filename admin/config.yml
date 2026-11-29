@@ -1,5 +1,5 @@
-# Sveltia CMS für Physio-Aktiv (Demo). Bearbeitet wird nur die Aktions-Leiste.
-# ACHTUNG: Der Login-Worker (cms-auth-physio-aktiv) ist noch NICHT angelegt/deployt, ohne ihn funktioniert /admin nicht.
+# Sveltia CMS für Physio-Aktiv. Bearbeitet werden die JSON-Dateien im Ordner /content/.
+# Login: eigener Cloudflare-Worker (cms-auth-physio-aktiv), E-Mail + Passwort, kein GitHub-Konto nötig.
 backend:
   name: github
   repo: Hannes0777/physio-aktiv
@@ -7,19 +7,103 @@ backend:
   base_url: https://cms-auth-physio-aktiv.ehmann-hannes07.workers.dev
 
 media_folder: img
-public_folder: /img
+public_folder: img
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
 locale: de
 
 collections:
+  # ------------------------------------------------------------
   - name: aktion
-    label: "Aktion auf der Startseite"
+    label: "🎁 Aktion im Startbild"
     files:
       - name: aktion
-        label: "Aktion im Startbild"
+        label: "Aktion (kleiner Hinweis unten links im Startbild)"
         file: content/aktion.json
-        description: "Der kleine Hinweis unten links im Startbild der Startseite. Zum Ausblenden den Schalter ausschalten."
+        description: "Der Hinweis unten links im Startbild der Startseite. Zum Ausblenden den Schalter ausschalten."
         fields:
           - { name: aktiv, label: "Aktion anzeigen", widget: boolean, default: true }
           - { name: label, label: "Etikett (kurz, z. B. Herbstaktion)", widget: string }
-          - { name: titel, label: "Text (ein kurzer Satz)", widget: string }
+          - { name: titel, label: "Text (kurz, z. B. Startpaket geschenkt)", widget: string, hint: "Am besten höchstens drei Wörter, damit es auf dem Handy in eine Zeile passt." }
           - { name: link, label: "Verlinkte Seite (z. B. fitness.html)", widget: string, default: "fitness.html" }
+
+  # ------------------------------------------------------------
+  - name: zeiten
+    label: "🕘 Öffnungszeiten"
+    files:
+      - name: oeffnungszeiten
+        label: "Öffnungszeiten"
+        file: content/oeffnungszeiten.json
+        description: "Erscheint im Startbild (heute geöffnet bis …), auf der Kontaktseite und im Fuß jeder Seite. Ein Tag ohne Öffnung: Von und Bis gleich setzen (z. B. beide 0)."
+        fields:
+          - name: tage
+            label: "Wochentage"
+            widget: list
+            min: 7
+            max: 7
+            hint: "Genau sieben Einträge, von Montag bis Sonntag. Reihenfolge nicht ändern."
+            summary: "{{fields.tag}}: {{fields.von}}–{{fields.bis}} Uhr {{fields.hinweis}}"
+            fields:
+              - { name: tag, label: "Tag", widget: select, options: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag] }
+              - { name: von, label: "Von (volle Stunde, z. B. 7)", widget: number, value_type: int, min: 0, max: 24 }
+              - { name: bis, label: "Bis (volle Stunde, z. B. 20)", widget: number, value_type: int, min: 0, max: 24 }
+              - { name: hinweis, label: "Hinweis (optional, z. B. nur Fitness)", widget: string, required: false }
+
+  # ------------------------------------------------------------
+  - name: kurse
+    label: "📅 Kurse"
+    files:
+      - name: kursplan
+        label: "Kursplan (Wochentag, Uhrzeit, Raum)"
+        file: content/kursplan.json
+        description: "Die Tabelle 'Kursplan' auf der Seite Kurse & Reha. Solange Zeiten fehlen, einfach 'folgt' stehen lassen."
+        fields:
+          - name: kurse
+            label: "Kurse"
+            widget: list
+            summary: "{{fields.name}} · {{fields.tag}} {{fields.zeit}}"
+            fields:
+              - { name: name, label: "Kursname", widget: string }
+              - { name: art, label: "Art (z. B. Präventionskurs)", widget: string, required: false }
+              - { name: tag, label: "Wochentag (z. B. Montag)", widget: string, default: "folgt" }
+              - { name: zeit, label: "Uhrzeit (z. B. 18:00 – 19:00)", widget: string, default: "folgt" }
+              - { name: raum, label: "Raum / Bereich", widget: string, default: "folgt" }
+      - name: praeventionskurse
+        label: "Präventionskurse (Preise, Leitung)"
+        file: content/praeventionskurse.json
+        description: "Die Tabelle 'Präventionskurse nach §20' auf der Seite Kurse & Reha."
+        fields:
+          - name: kurse
+            label: "Kurse"
+            widget: list
+            summary: "{{fields.name}} · {{fields.preis}}"
+            fields:
+              - { name: name, label: "Kursname", widget: string }
+              - { name: code, label: "Zertifizierungsnummer (z. B. KU-BE-…)", widget: string, required: false }
+              - { name: inhalt, label: "Inhalt", widget: text }
+              - { name: umfang, label: "Umfang (z. B. 10 × 60 Min.)", widget: string }
+              - { name: leitung, label: "Leitung", widget: string }
+              - { name: preis, label: "Preis (z. B. 139 €)", widget: string }
+
+  # ------------------------------------------------------------
+  - name: team
+    label: "👥 Team"
+    files:
+      - name: team
+        label: "Team"
+        file: content/team.json
+        description: "Alle Personen der Seite Team. Die Gruppe bestimmt, unter welcher Überschrift die Person steht. Ohne Foto erscheint eine Karte mit den Initialen."
+        fields:
+          - name: personen
+            label: "Personen"
+            widget: list
+            summary: "{{fields.name}} ({{fields.gruppe}})"
+            fields:
+              - { name: name, label: "Name", widget: string }
+              - { name: rolle, label: "Beruf / Qualifikation", widget: string }
+              - { name: gruppe, label: "Gruppe", widget: select, options: [Leitung, Therapie, Training, Rezeption] }
+              - { name: foto, label: "Foto (Hochformat, optional)", widget: image, required: false }

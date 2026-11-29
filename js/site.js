@@ -1,9 +1,8 @@
 {
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 
-/* Tabellen: Spaltenbeschriftung für die Mobil-Ansicht */
-document.querySelectorAll('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''});
 
 /* Aktion im Startbild (kleiner Hinweis unten links): Inhalt aus content/aktion.json (im CMS pflegbar). Ohne Datei bleibt der HTML-Text stehen. */
 const deal=$('#dealMain');
@@ -12,6 +11,7 @@ if(!d)return;if(d.aktiv===false){deal.hidden=true;return}
 if(d.link&&/^(?:[a-z0-9_\-]+\.html(?:#[\w\-]*)?|#[\w\-]+|https?:\/\/[^\s"']+)$/i.test(d.link))deal.setAttribute('href',d.link);
 const set=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.textContent=v};
 set('dealTag',d.label);set('dealTitle',d.titel)}).catch(()=>{})}
+
 
 /* Menü */
 const b=$('#burger'),m=$('#menu');
@@ -44,15 +44,48 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 el.addEventListener('transitionend',ev=>{if(ev.propertyName==='transform'){el.classList.remove('rv','in');el.style.removeProperty('--d')}})}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches(sel));el.style.setProperty('--d',Math.min(sib.indexOf(el),5)*90+'ms');el.classList.add('rv');io.observe(el)})}
 
-/* Öffnungszeiten */
-const H=[["Montag",[7,20]],["Dienstag",[8,21]],["Mittwoch",[7,20]],["Donnerstag",[8,21]],["Freitag",[7,18],"nur Fitness"],["Samstag",[9,13]],["Sonntag",[9,13]]];
+/* Öffnungszeiten: Standardwerte, werden aus content/oeffnungszeiten.json überschrieben (im CMS pflegbar) */
+let H=[["Montag",[7,20],""],["Dienstag",[8,21],""],["Mittwoch",[7,20],""],["Donnerstag",[8,21],""],["Freitag",[7,18],"nur Fitness"],["Samstag",[9,13],""],["Sonntag",[9,13],""]];
 const pad=n=>String(n).padStart(2,'0');
 const now=new Date(),di=(now.getDay()+6)%7;
-document.querySelectorAll('.hoursBody').forEach(tb=>{tb.innerHTML=H.map((h,i)=>`<tr class="${i===di?'today':''}"><td>${h[0]}${h[2]?' ('+h[2]+')':''}</td><td>${pad(h[1][0])}:00 – ${h[1][1]}:00 Uhr</td></tr>`).join('')});
+const AB={Montag:'Mo',Dienstag:'Di',Mittwoch:'Mi',Donnerstag:'Do',Freitag:'Fr',Samstag:'Sa',Sonntag:'So'};
+const isOpenDay=h=>h[1][1]>h[1][0];
+const renderHours=()=>{
+document.querySelectorAll('.hoursBody').forEach(tb=>{tb.innerHTML=H.map((h,i)=>`<tr class="${i===di?'today':''}"><td>${esc(h[0])}${h[2]?' ('+esc(h[2])+')':''}</td><td>${isOpenDay(h)?`${pad(h[1][0])}:00 – ${h[1][1]}:00 Uhr`:'geschlossen'}</td></tr>`).join('')});
 const st=$('#statusText');
-if(st){const hr=now.getHours()+now.getMinutes()/60,td=H[di],open=hr>=td[1][0]&&hr<td[1][1];
-st.textContent=open?`Heute geöffnet bis ${td[1][1]}:00 Uhr${td[2]?' ('+td[2]+')':''}`:(hr<td[1][0]?`Heute ab ${pad(td[1][0])}:00 Uhr geöffnet`:`Morgen ab ${pad(H[(di+1)%7][1][0])}:00 Uhr wieder für Sie da`);
-if(!open)$('#dot').classList.add('off')}
+if(st){const hr=now.getHours()+now.getMinutes()/60,td=H[di],open=isOpenDay(td)&&hr>=td[1][0]&&hr<td[1][1];
+let txt;
+if(open)txt=`Heute geöffnet bis ${td[1][1]}:00 Uhr${td[2]?' ('+td[2]+')':''}`;
+else if(isOpenDay(td)&&hr<td[1][0])txt=`Heute ab ${pad(td[1][0])}:00 Uhr geöffnet`;
+else{let k=1;while(k<7&&!isOpenDay(H[(di+k)%7]))k++;const nx=H[(di+k)%7];txt=k===1?`Morgen ab ${pad(nx[1][0])}:00 Uhr wieder für Sie da`:`${nx[0]} ab ${pad(nx[1][0])}:00 Uhr wieder für Sie da`}
+st.textContent=txt;const dot=$('#dot');if(dot)dot.classList.toggle('off',!open)}
+const fh=document.querySelector('.foot-hours');
+if(fh){const groups=[];H.forEach(h=>{if(!isOpenDay(h))return;const key=h[1][0]+'-'+h[1][1]+'|'+h[2];let g=groups.find(x=>x.key===key);if(!g){g={key,days:[],von:h[1][0],bis:h[1][1],hint:h[2]};groups.push(g)}g.days.push(AB[h[0]]||h[0])});
+fh.textContent=groups.map(g=>g.days.join('/')+' '+g.von+'–'+g.bis+(g.hint?' ('+g.hint+')':'')).join(' · ')+' Uhr'}};
+renderHours();
+getJSON('content/oeffnungszeiten.json').then(d=>{if(d&&Array.isArray(d.tage)&&d.tage.length===7){const nh=d.tage.map(t=>[String(t.tag),[Number(t.von),Number(t.bis)],t.hinweis?String(t.hinweis):""]);if(nh.every(h=>isFinite(h[1][0])&&isFinite(h[1][1]))){H=nh;renderHours()}}});
+
+/* Tabellen: Spaltenbeschriftung für die Mobil-Ansicht (auch für aus dem CMS geladene Zeilen) */
+const labelCells=()=>document.querySelectorAll('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''});
+labelCells();
+
+/* Kurse: Präventionskurse und Kursplan aus dem CMS */
+{const pk=$('#pkTable tbody'),kp=$('#kpTable tbody');
+if(pk)getJSON('content/praeventionskurse.json').then(d=>{if(d&&Array.isArray(d.kurse)&&d.kurse.length){pk.innerHTML=d.kurse.map(k=>`<tr><td><b>${esc(k.name||'')}</b>${k.code?`<br><span class="badge">${esc(k.code)}</span>`:''}</td><td>${esc(k.inhalt||'')}</td><td>${esc(k.umfang||'')}</td><td>${esc(k.leitung||'')}</td><td class="n">${esc(k.preis||'')}</td></tr>`).join('');labelCells()}});
+if(kp)getJSON('content/kursplan.json').then(d=>{if(d&&Array.isArray(d.kurse)&&d.kurse.length){kp.innerHTML=d.kurse.map(k=>`<tr><td><b>${esc(k.name||'')}</b></td><td>${esc(k.art||'')}</td><td>${esc(k.tag||'folgt')}</td><td>${esc(k.zeit||'folgt')}</td><td>${esc(k.raum||'folgt')}</td></tr>`).join('');labelCells()}})}
+
+/* Team aus dem CMS */
+{const crews=[...document.querySelectorAll('.crew')];
+if(crews.length)getJSON('content/team.json').then(d=>{if(!d||!Array.isArray(d.personen)||!d.personen.length)return;
+const ini=n=>String(n||'').replace(/[^\p{L}\s.]/gu,'').split(/[\s.\-]+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const order=['Leitung','Therapie','Training','Rezeption'];
+const card=p=>{const nm=esc(p.name||''),ro=esc(p.rolle||''),ph=String(p.foto||'').replace(/^\/+/,'');
+return ph&&/^img\/[\w\-\.\/]+$/i.test(ph)?`<figure class="person"><img src="${esc(ph)}" alt="${nm}, ${ro}" width="300" height="400" loading="lazy"><figcaption><b>${nm}</b><span>${ro}</span></figcaption></figure>`
+:`<figure class="person none"><em>Foto folgt</em><div class="ini" aria-hidden="true">${esc(ini(p.name))}</div><figcaption><b>${nm}</b><span>${ro}</span></figcaption></figure>`};
+const html=order.map(g=>{const ps=d.personen.filter(p=>p.gruppe===g);if(!ps.length)return'';
+return `<div class="crew"><h2>${g} <small>${ps.length} ${ps.length===1?'Person':'Personen'}</small></h2><div class="crewgrid${g==='Leitung'?' lead':''}">${ps.map(card).join('')}</div></div>`}).join('');
+const parent=crews[0].parentElement;crews.forEach(c=>c.remove());parent.insertAdjacentHTML('beforeend',html)})}
+
 
 /* Behandlungen filtern */
 const fl=$('#filters');

@@ -1,0 +1,46 @@
+{
+  "tage": [
+    {
+      "tag": "Montag",
+      "von": 7,
+      "bis": 20,
+      "hinweis": ""
+    },
+    {
+      "tag": "Dienstag",
+      "von": 8,
+      "bis": 21,
+      "hinweis": ""
+    },
+    {
+      "tag": "Mittwoch",
+      "von": 7,
+      "bis": 20,
+      "hinweis": ""
+    },
+    {
+      "tag": "Donnerstag",
+      "von": 8,
+      "bis": 21,
+      "hinweis": ""
+    },
+    {
+      "tag": "Freitag",
+      "von": 7,
+      "bis": 18,
+      "hinweis": "nur Fitness"
+    },
+    {
+      "tag": "Samstag",
+      "von": 9,
+      "bis": 13,
+      "hinweis": ""
+    },
+    {
+      "tag": "Sonntag",
+      "von": 9,
+      "bis": 13,
+      "hinweis": ""
+    }
+  ]
+}
