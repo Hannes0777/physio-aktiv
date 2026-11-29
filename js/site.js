@@ -66,6 +66,17 @@ if(reel){const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})}
 
+/* Behandlungen: Kategorien aufklappbar (nur Handy/Tablet, am Desktop gelten die Filter) */
+{const list=$('.acc-list');
+if(list&&matchMedia('(max-width:899px)').matches){const items=[...list.querySelectorAll('details[data-cat]')];const seen=[];
+items.forEach(it=>{const c=it.dataset.cat;if(seen.includes(c))return;seen.push(c);
+const grp=items.filter(x=>x.dataset.cat===c);
+const b=document.createElement('button');b.type='button';b.className='catbtn';b.setAttribute('aria-expanded','false');
+b.innerHTML=`<span>${esc(c)}<small>${grp.length} Behandlungen</small></span>`;
+grp.forEach(x=>x.classList.add('gclosed'));
+b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);grp.forEach(x=>x.classList.toggle('gclosed',!open))});
+list.insertBefore(b,it)})}}
+
 /* Team-Filter */
 const tg=$('#teamGroups');
 if(tg){const items=[...document.querySelectorAll('.names [data-g]')];const gs=['Alle',...new Set(items.flatMap(i=>i.dataset.g.split(',')))];let cur='Alle';

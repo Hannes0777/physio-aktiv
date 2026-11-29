@@ -476,3 +476,38 @@ nav.menu a{font-size:17px;padding:10px 9px}
 .chip-deal:hover{border-color:var(--acc)}
 .chip-deal:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media(max-width:899px){.hero-deal{position:static;padding:0 0 20px;grid-row:2;align-self:end}.chip-deal{font-size:13.5px}}
+
+/* Mobil: Seitenköpfe der Unterseiten – Bild bleibt sichtbar, nur Überschrift darüber */
+@media(max-width:699px){
+.phead{min-height:min(52svh,380px);display:flex;align-items:flex-end;padding:0 max(5vw,16px) 26px}
+.phead>img{object-position:50% 20%}
+.phead::before{background:linear-gradient(180deg,#11205a00 0%,#11205a00 38%,#11205ae6 100%)}
+.phead .crumb,.phead .kick,.phead p{display:none}
+.phead h1{font-size:clamp(30px,9vw,38px);margin:0}
+.phead+.band{padding-top:30px}
+}
+
+/* Mobil: Behandlungen nach Kategorie aufklappbar (Zeilen wie am Desktop, nur zugeklappt) */
+.catbtn{display:none}
+@media(max-width:899px){
+.filters{display:none}
+.catbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:15px 16px;border:2px solid var(--deep);border-radius:12px;background:var(--sky);color:var(--ink);font:inherit;font-size:18px;font-weight:800;text-align:left;cursor:pointer}
+.catbtn:first-child{margin-top:0}
+.catbtn small{font-weight:600;font-size:14px;color:var(--mute);margin-left:8px}
+.catbtn::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.catbtn[aria-expanded=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.catbtn[aria-expanded=true] small{color:#c9d3ef}
+.catbtn[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-3px)}
+.acc-list details.gclosed{display:none}
+}
+
+/* Aktion im Startbild: größer und auffälliger */
+.chip-deal{gap:12px;padding:8px 20px 8px 8px;background:#0b1233f2;border:2px solid var(--acc);font-size:clamp(15px,1.3vw,18px);font-weight:700;box-shadow:0 14px 34px -12px #000c,0 0 0 6px #f2802b26}
+.chip-deal b{padding:6px 15px;font-size:clamp(12.5px,1vw,14px)}
+.chip-deal i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:17px;transition:transform .25s}
+.chip-deal:hover i{transform:translateX(4px)}
+.hero-deal{bottom:28px}
+@media(prefers-reduced-motion:no-preference){.chip-deal{animation:rise .85s .7s cubic-bezier(.2,.7,.2,1) both}}
+@media(max-width:899px){.chip-deal{font-size:14.5px;padding:7px 14px 7px 7px}.hero-deal{padding-bottom:22px}}
+.chip-deal i{flex:none}
+@media(max-width:899px){.chip-deal{font-size:14px}.chip-deal b{padding:5px 11px;font-size:12px}.chip-deal i{width:26px;height:26px;font-size:15px}.hero-deal .in{padding-right:84px}}
