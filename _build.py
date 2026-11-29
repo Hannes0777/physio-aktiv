@@ -348,7 +348,7 @@ page("rueckentraining.html", "DAVID Rückentraining in Schorndorf – Physio-Akt
   <div class="wrap">
     <span class="kick">Geeignet für</span>
     <h2>Für wen ist das Rückentraining?</h2>
-    <div class="cards" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="cards">
       <div class="card"><h3>Chronische Rückenbeschwerden</h3><p>Gezieltes Krafttraining kann helfen, Beschwerden entgegenzuwirken.</p></div>
       <div class="card"><h3>Vorbeugung</h3><p>Eine starke Rumpfmuskulatur hilft im Alltag, im Beruf und beim Sport.</p></div>
       <div class="card"><h3>Viel Sitzen</h3><p>Ein aktiver Ausgleich zum Büroalltag.</p></div>

@@ -64,7 +64,7 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:#ffd9b8
 .status{display:inline-flex;align-items:center;gap:10px;background:#ffffff1c;border:1px solid #ffffff33;padding:9px 16px;border-radius:14px;font-size:15px;font-weight:600;backdrop-filter:blur(6px)}
 .dot{width:10px;height:10px;border-radius:50%;background:#6ee7a0;box-shadow:0 0 0 4px #6ee7a033}
 .dot.off{background:#ff9b8a;box-shadow:0 0 0 4px #ff9b8a33}
-@media(max-width:900px){.hero::before{background:linear-gradient(180deg,#11205a00 0%,#11205a33 22%,#11205ae6 48%,#11205af7 100%)}.hero{min-height:auto}.hero .wrap{padding-top:300px}.hero>img{height:62%;object-position:70% 20%}}
+@media(max-width:900px){.hero::before{background:linear-gradient(180deg,#11205a00 0%,#11205a66 24%,#11205af2 40%,#11205af7 100%)}.hero{min-height:auto}.hero .wrap{padding-top:340px}.hero>img{height:62%;object-position:70% 20%}}
 
 /* Seitenkopf Unterseiten */
 .phead{position:relative;color:#fff;background:var(--deeper);overflow:hidden;padding:clamp(70px,9vw,130px) max(5vw,16px) clamp(110px,12vw,160px)}
@@ -269,3 +269,15 @@ footer .base a{display:inline}
 @media(max-width:520px){footer .wrap{grid-template-columns:1fr}}
 
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td.n{text-align:start}}
+
+/* Aufzählungen als Zeilen statt Kartenraster: Stichwort links, Text rechts, getrennt durch Linien */
+.cards{display:block;gap:0;border-top:2px solid var(--ink)}
+.cards .card{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);column-gap:clamp(24px,5vw,64px);align-content:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 0}
+.cards .card .k{grid-column:1;margin:0 0 2px}
+.cards .card h3{grid-column:1;margin:0;font-size:20px}
+.cards .card p{grid-column:2;font-size:16px}
+.cards .card p:first-of-type{grid-row:1/span 3}
+.split .cards .card{grid-template-columns:1fr}
+.split .cards .card p,.split .cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}
+@media(max-width:760px){.cards .card{grid-template-columns:1fr}.cards .card p,.cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}}
+.checks li::before{top:.62em;width:16px;height:9px;border-radius:0;background:var(--acc);transform:skewX(-24deg)}
