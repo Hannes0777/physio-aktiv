@@ -283,7 +283,7 @@ footer .base a{display:inline}
 .split .cards .card p,.split .cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}
 @media(max-width:760px){.cards .card{grid-template-columns:1fr}.cards .card p,.cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}}
 .checks li::before{top:.62em;width:14px;height:8px;border-radius:0;background:var(--acc)}
-.phead+.band,.phead+section.band{padding-top:clamp(36px,4vw,56px)}
+.phead+.band,.phead+section.band{padding-top:clamp(56px,6vw,88px)}
 
 /* Abschnitte stärker unterscheidbar (Dunkelmodus) */
 .band.sky{background:light-dark(#eef2fb,#1a2f66)}
@@ -321,4 +321,25 @@ nav.menu a[aria-current=page]{color:var(--acc);box-shadow:none}
 @media(min-width:1181px){
 .phead{display:flex;align-items:center;min-height:min(calc(100svh - 142px),820px)}
 .phead .wrap{width:100%}
+}
+
+/* Desktop: mehr Luft (Zeilenabstand, Laufweite, Abschnittsabstände, Inhaltsbreite) */
+@media(min-width:901px){
+body{font-size:17.5px;line-height:1.72}
+h1,h2,h3{letter-spacing:0}
+h1{line-height:1.12}
+h2{line-height:1.18;margin-bottom:.6em}
+h3{line-height:1.25}
+.band{padding-block:clamp(76px,8vw,132px)}
+.wrap{max-width:1300px}
+.lead{font-size:19.5px;line-height:1.7;margin-bottom:1.2em}
+.kick{letter-spacing:.05em;margin-bottom:14px}
+.acts{margin-top:34px;gap:14px}
+.split{gap:clamp(44px,6vw,100px)}
+.tiles{gap:26px;margin-top:42px}
+.rows a{padding:22px 0}
+.hero .txt{max-width:700px}
+.hero p{line-height:1.7}
+.cards .card{padding:28px 0}
+.photo{margin-right:26px}
 }
