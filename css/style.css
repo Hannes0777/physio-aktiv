@@ -316,3 +316,9 @@ nav.menu a{color:#fff;font-size:24px;font-weight:800;padding:18px 4px;border-bot
 nav.menu a:hover{background:none;color:var(--acc)}
 nav.menu a[aria-current=page]{color:var(--acc);box-shadow:none}
 }
+
+/* Seitenkopf der Unterseiten: Header + Bild füllen genau einen Bildschirm (Desktop) */
+@media(min-width:1181px){
+.phead{display:flex;align-items:center;min-height:min(calc(100svh - 142px),820px)}
+.phead .wrap{width:100%}
+}
