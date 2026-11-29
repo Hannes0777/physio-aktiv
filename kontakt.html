@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt & Anfahrt – Physio-Aktiv Schorndorf</title>
+<meta name="description" content="Physio-Aktiv, Arnoldstr. 5, 73614 Schorndorf. Telefon 07181 253232, info@p-aktiv.de. Öffnungszeiten und Terminanfrage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="index.html" aria-label="Physio-Aktiv Startseite"><img src="img/logo.png" alt="Physio-Aktiv – Physiotherapie + Med. Fitness" width="148" height="40"></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">☰</button>
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <a href="index.html">Start</a>
+      <a href="physiotherapie.html">Physiotherapie</a>
+      <a href="rueckentraining.html">Rückentraining</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="kurse.html">Kurse & Reha</a>
+      <a href="ernaehrung.html">Ernährung</a>
+      <a href="team.html">Team</a>
+      <a href="karriere.html">Karriere</a>
+      <a href="kontakt.html" aria-current="page">Kontakt</a>
+    </nav>
+    <a class="btn acc" href="kontakt.html#termin">Termin anfragen</a>
+  </div>
+</header>
+<section class="band contact" style="padding-top:clamp(48px,6vw,90px)">
+  <div class="wrap cgrid">
+    <div>
+      <div class="crumb"><a href="index.html">Start</a> / Kontakt</div>
+      <span class="kick">Kontakt</span>
+      <h1 style="font-size:clamp(36px,5vw,58px)">Wir freuen uns auf Sie.</h1>
+      <div class="cl">
+        <span>Arnoldstr. 5, 73614 Schorndorf</span>
+        <a href="tel:+497181253232">07181 253232</a>
+        <a href="mailto:info@p-aktiv.de">info@p-aktiv.de</a>
+      </div>
+      <h3 style="margin:26px 0 0">Öffnungszeiten Fitness + Therapie</h3>
+      <table class="hours" aria-label="Öffnungszeiten"><tbody class="hoursBody"></tbody></table>
+      <div class="acts" style="margin:0"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Physio-Aktiv+Arnoldstr.+5+73614+Schorndorf">Route planen</a></div>
+      <p style="color:#c9d3ef;margin-top:16px">Parken: Arnoldparkhaus direkt gegenüber. Mitglieder sparen mit der entwerteten Parkkarte fast 50 %.</p>
+      <a class="rev" href="https://www.google.com/search?q=Physio-Aktiv+Schorndorf"><span class="st">★★★★★</span><span>Zufrieden? Bewerten Sie uns bei Google.</span></a>
+      <div class="sister">
+        <b>Unsere zweite Praxis: Physiocare-Pflaumer</b>
+        <p>Heinrich-Talmon-Groß-Straße 46, Schorndorf · 07181 2627422 · Praxis@Physiocare-Pflaumer.de · <a href="https://physiocare-pflaumer.de">physiocare-pflaumer.de</a></p>
+      </div>
+    </div>
+    <form id="termin" novalidate>
+      <h2 style="margin:0;font-size:28px">Termin anfragen</h2>
+      <div class="row2">
+        <label>Name<input id="fName" autocomplete="name" required></label>
+        <label>Telefon<input id="fTel" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label>E-Mail (optional)<input id="fMail" type="email" autocomplete="email"></label>
+      <label>Worum geht es?
+        <select id="fArt"><option>Physiotherapie mit Rezept</option><option>Physiotherapie privat</option><option>DAVID Rückentraining</option><option>Probetraining Fitness</option><option>Präventionskurs</option><option>Rehasport</option><option>T-RENA / RV-Fit</option><option>Hausbesuch</option><option>HappyFigur Ernährung</option><option>Sonstiges</option></select>
+      </label>
+      <label>Nachricht (optional)<textarea id="fMsg" placeholder="z. B. Wunschzeiten oder Beschwerden"></textarea></label>
+      <button class="btn acc" type="submit">Anfrage senden</button>
+      <div class="ok" id="ok" role="status">Danke! Wir melden uns so schnell wie möglich. In der Demo wird noch nichts verschickt.</div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Physio-Aktiv · Fitness-Aktiv · Reha-Aktiv e.V.</h4>
+      <p style="margin:0">Arnoldstr. 5, 73614 Schorndorf<br>07181 253232 · info@p-aktiv.de</p>
+      <p style="margin:10px 0 0">Mo/Mi 7–20 · Di/Do 8–21 · Fr 7–18 (nur Fitness) · Sa/So 9–13 Uhr</p>
+    </div>
+    <div><h4>Therapie</h4><a href="physiotherapie.html">Physiotherapie</a><a href="physiotherapie.html#hausbesuche">Hausbesuche</a><a href="rueckentraining.html">DAVID Rückentraining</a><a href="physiotherapie.html#videos">Übungsvideos</a></div>
+    <div><h4>Training</h4><a href="fitness.html">Medizinische Fitness</a><a href="kurse.html">Präventionskurse</a><a href="kurse.html#rehasport">Rehasport</a><a href="kurse.html#trena">T-RENA</a><a href="ernaehrung.html">Ernährung</a></div>
+    <div><h4>Praxis</h4><a href="team.html">Team</a><a href="karriere.html">Karriere</a><a href="kontakt.html">Kontakt</a><a href="https://physiocare-pflaumer.de">Physiocare-Pflaumer</a></div>
+    <div class="base"><span>© Physio-Aktiv Schorndorf · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span><span>Demo von Webdesign Ehmann, Inhalte vorläufig.</span></div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
