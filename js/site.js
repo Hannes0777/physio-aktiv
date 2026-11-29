@@ -5,6 +5,15 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* Tabellen: Spaltenbeschriftung für die Mobil-Ansicht */
 document.querySelectorAll('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''});
 
+/* Aktions-Leiste: Inhalt kommt aus content/aktion.json (im CMS pflegbar). Ohne Datei bleibt der Text aus dem HTML stehen. */
+const pbar=$('#promoBar');
+if(pbar){fetch('content/aktion.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+if(!d||d.aktiv===false){pbar.hidden=true;return}
+const a=pbar.querySelector('a');if(!a)return;
+if(d.link&&/^(?:[a-z0-9_\-]+\.html(?:#[\w\-]*)?|#[\w\-]+|https?:\/\/[^\s"']+)$/i.test(d.link))a.setAttribute('href',d.link);
+const set=(c,v)=>{const el=a.querySelector(c);if(el&&v)el.textContent=v};
+set('.pb-tag',d.label);set('.pb-text',d.text);set('.pb-go',d.linktext)}).catch(()=>{})}
+
 /* Menü */
 const b=$('#burger'),m=$('#menu');
 if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)})}

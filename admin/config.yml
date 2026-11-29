@@ -1,0 +1,26 @@
+# Sveltia CMS für Physio-Aktiv (Demo). Bearbeitet wird nur die Aktions-Leiste.
+# ACHTUNG: Der Login-Worker (cms-auth-physio-aktiv) ist noch NICHT angelegt/deployt, ohne ihn funktioniert /admin nicht.
+backend:
+  name: github
+  repo: Hannes0777/physio-aktiv
+  branch: master
+  base_url: https://cms-auth-physio-aktiv.ehmann-hannes07.workers.dev
+
+media_folder: img
+public_folder: /img
+locale: de
+
+collections:
+  - name: aktion
+    label: "Aktion oben auf der Seite"
+    files:
+      - name: aktion
+        label: "Aktions-Leiste"
+        file: content/aktion.json
+        description: "Die orange Leiste ganz oben auf jeder Seite. Zum Ausblenden einfach den Schalter ausschalten."
+        fields:
+          - { name: aktiv, label: "Leiste anzeigen", widget: boolean, default: true }
+          - { name: label, label: "Titel (kurz, z. B. Herbstaktion)", widget: string, hint: "Erscheint als dunkles Etikett." }
+          - { name: text, label: "Text der Aktion", widget: string }
+          - { name: link, label: "Verlinkte Seite (z. B. fitness.html)", widget: string, default: "fitness.html" }
+          - { name: linktext, label: "Text des Links", widget: string, default: "Mehr erfahren →" }
