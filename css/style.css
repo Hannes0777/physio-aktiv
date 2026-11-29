@@ -522,3 +522,19 @@ nav.menu a{font-size:17px;padding:10px 9px}
 .hero .acts .btn.ghost,.hero .status{display:none}
 .hero .rating{margin-top:0}
 }
+
+/* Startseite mobil: größeres Bild, kleinere Überschrift, Aktion einzeilig */
+.chip-deal span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:699px){
+.hero>img{height:clamp(340px,56svh,470px)}
+.hero .wrap{padding-top:clamp(310px,52svh,440px);padding-bottom:20px}
+.hero h1{font-size:clamp(28px,8vw,32px);line-height:1.1}
+.hero .sm{font-size:16.5px}
+.hero-deal .in{padding-right:max(5vw,16px)}
+.hero-deal{padding-bottom:84px}
+.chip-deal{display:flex;width:100%;font-size:14.5px}
+.chip-deal span{flex:1}
+}
+@media(max-width:699px){.hero .rating{max-width:calc(100% - 76px);font-size:14px;gap:8px}.hero .rating .stars{font-size:17px;letter-spacing:1px}}
+@media(max-width:699px){.rating .stars{flex:none;white-space:nowrap}.chip-deal{gap:8px;padding:6px 12px 6px 6px;font-size:14px}.chip-deal b{padding:4px 9px;font-size:11px;letter-spacing:.04em}.chip-deal i{width:24px;height:24px;font-size:14px}}
+@media(max-width:699px){.hero .rating .rl{display:none}.hero .rating{white-space:nowrap}}
