@@ -56,7 +56,7 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:#ffd9b8
 .hero{position:relative;color:#fff;min-height:min(calc(100svh - 210px),800px);display:grid;align-items:center;overflow:hidden;background:var(--deeper)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#11205af2 0%,#1e3580e0 40%,#1e358000 72%);z-index:1}
-.phead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:80px;background:var(--bg);clip-path:polygon(0 100%,100% 30%,100% 100%);z-index:2}
+.phead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:56px;background:var(--bg);clip-path:polygon(0 100%,100% 30%,100% 100%);z-index:2}
 .hero .wrap{position:relative;z-index:3;width:100%;padding:44px max(5vw,16px) 100px;max-width:1320px}
 .hero .txt{max-width:660px}
 .hero h1{font-size:clamp(38px,5vw,64px)}
@@ -69,7 +69,7 @@ nav.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc);color:#ffd9b8
 @media(max-width:900px){.hero::before{background:linear-gradient(180deg,#11205a00 0%,#11205a66 24%,#11205af2 40%,#11205af7 100%)}.hero{min-height:auto}.hero .wrap{padding-top:340px}.hero>img{height:62%;object-position:70% 20%}}
 
 /* Seitenkopf Unterseiten */
-.phead{position:relative;color:#fff;background:var(--deeper);overflow:hidden;padding:clamp(70px,9vw,130px) max(5vw,16px) clamp(110px,12vw,160px)}
+.phead{position:relative;color:#fff;background:var(--deeper);overflow:hidden;padding:clamp(70px,9vw,130px) max(5vw,16px) clamp(64px,6vw,90px)}
 .phead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .phead::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#11205af5 0%,#1e3580dd 45%,#1e358033 100%);z-index:1}
 .phead .wrap{position:relative;z-index:3}
@@ -283,3 +283,4 @@ footer .base a{display:inline}
 .split .cards .card p,.split .cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}
 @media(max-width:760px){.cards .card{grid-template-columns:1fr}.cards .card p,.cards .card p:first-of-type{grid-column:1;grid-row:auto;margin-top:6px}}
 .checks li::before{top:.62em;width:16px;height:9px;border-radius:0;background:var(--acc);transform:skewX(-24deg)}
+.phead+.band,.phead+section.band{padding-top:clamp(36px,4vw,56px)}
